@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moshle</title>
+<meta name="description" content="A Heardle-style game for nu metal, punk, post-hardcore, metalcore and hardcore. Hear a short clip and name the song in six tries.">
+<link rel="canonical" href="https://alxvent.github.io/Moshle/">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#c2131e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moshle">
+<meta property="og:description" content="Hear one second of the song. Name it in six tries. Nu metal, punk, post-hardcore, metalcore and hardcore.">
+<meta property="og:url" content="https://alxvent.github.io/Moshle/">
+<meta property="og:image" content="https://alxvent.github.io/Moshle/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Moshle guitar pedal beside a setlist of guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2131e'/%3E%3Cpath d='M16 26C10 21 6 14 7 9c1-3 17-3 18 0 1 5-3 12-9 17z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Permanent+Marker&family=Protest+Guerrilla&display=swap" media="print" onload="this.media='all'"><!-- loaded this way so slow fonts never hold up the game -->
+<style>
+:root{
+  color-scheme:light;
+  --red:#c2131e; --red-lit:#dc2932; --red-deep:#84080f;
+  --ink:#17100f; --paper:#fff; --pencil:#675f5d; --line:#ddd8d6;
+  --hit:#8dee62; --near:#ffe53b; --shade:rgba(58,0,6,.48);
+  --ui:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --hand:"Permanent Marker","Marker Felt","Segoe Print",cursive;
+  --logo:"Protest Guerrilla",Impact,"Arial Black",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--red-deep);overflow-x:hidden;overflow-x:clip}
+
+/* Stage floor: planks, screws and scuffs under red light */
+body{
+  margin:0;min-height:100vh;position:relative;overflow-x:hidden;overflow-x:clip;
+  color:var(--ink);font:500 17px/1.45 var(--ui);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='320'%3E%3Cg fill='none' stroke='%23450008' stroke-opacity='.36' stroke-width='3'%3E%3Cpath d='M0 1.5H960M0 161.5H960M300 0V160M780 160V320'/%3E%3C/g%3E%3Cg fill='%23450008' fill-opacity='.36'%3E%3Ccircle cx='286' cy='18' r='3'/%3E%3Ccircle cx='314' cy='18' r='3'/%3E%3Ccircle cx='286' cy='144' r='3'/%3E%3Ccircle cx='314' cy='144' r='3'/%3E%3Ccircle cx='766' cy='178' r='3'/%3E%3Ccircle cx='794' cy='178' r='3'/%3E%3Ccircle cx='766' cy='304' r='3'/%3E%3Ccircle cx='794' cy='304' r='3'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-opacity='.09' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M60 60l84 22M92 92l40 8M520 40l120-16M560 62l60-10M850 90l50 30M180 232l110-24M210 262l46-12M470 250l70 34M890 240l40-20'/%3E%3C/g%3E%3C/svg%3E") 50% 0/960px 320px,
+    linear-gradient(172deg,var(--red-lit),var(--red) 36%,var(--red-deep));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header :focus-visible,.pedal :focus-visible,footer :focus-visible{outline-color:#fff}
+
+#wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#wires path{fill:none;stroke-linecap:round}
+#wires .sh{stroke:var(--shade);transform:translate(8px,11px)}
+#wires .co{stroke:#161112}
+#wires .hi{stroke:#574c4d;transform:translate(-1.5px,-2px)}
+#wires .sig{stroke:#fff;opacity:0;stroke-dasharray:22 170}
+.on #wires .sig{opacity:.9;animation:run .7s linear infinite}
+@keyframes run{to{stroke-dashoffset:-192}}
+
+.stage{position:relative;max-width:1140px;margin:0 auto;padding:12px 16px 26px;display:grid;gap:18px}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.modes{display:flex;margin:0;padding:3px;border:0;border-radius:8px;background:var(--ink)}
+.modes label{position:relative;cursor:pointer}
+.modes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.modes span{display:grid;place-items:center;height:44px;padding:0 16px;border-radius:5px;font-weight:700}
+.modes input:checked+span{background:#fff;color:var(--ink)}
+.modes input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+nav{display:flex;gap:4px}
+nav button{height:46px;padding:0 12px;border:0;border-radius:6px;background:none;font-weight:700}
+nav button:hover{background:rgba(23,16,15,.35)}
+
+/* The pedal: the player */
+.pedal{
+  position:relative;color:#fff;border-radius:18px;padding:18px 24px 20px;
+  display:grid;grid-template:"name vol" auto "glass glass" auto "stomp stomp" auto/minmax(0,1fr) auto;gap:12px 14px;align-items:center;
+  background:linear-gradient(163deg,#423a3b,#262021 26%,#181314);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.24),inset 3px 0 0 rgba(255,255,255,.07),inset 0 -7px 0 #0b0808,9px 13px 0 var(--shade);
+}
+.pedal::before,.pedal::after{ /* cable plugs */
+  content:"";position:absolute;top:27%;width:11px;height:26px;
+  background:linear-gradient(#efeceb,#a39d9b 45%,#6b6563);
+}
+.pedal::before{right:100%;border-radius:3px 0 0 3px}
+.pedal::after{left:100%;border-radius:0 3px 3px 0}
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#2b2526 43% 57%,transparent 57%),radial-gradient(circle at 35% 30%,#d8d3d1,#847d7b)}
+.screw:nth-of-type(1){left:8px;top:8px}.screw:nth-of-type(2){right:8px;top:8px}
+.screw:nth-of-type(3){left:8px;bottom:13px}.screw:nth-of-type(4){right:8px;bottom:13px}
+.name{grid-area:name}
+h1{margin:0;font:400 54px/.92 var(--logo);letter-spacing:.01em}
+.name p{margin:5px 0 0;font-size:16px;font-weight:600;color:#ddd6d4}
+.vol{grid-area:vol;position:relative;width:74px;height:74px;margin-bottom:17px;cursor:pointer;touch-action:pan-y}
+.vol span{position:absolute;top:calc(100% - 5px);left:-10px;right:-10px;text-align:center;font-size:14px;font-weight:600;color:#ddd6d4}
+.vol input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.vol::before{ /* printed scale around the knob */
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from -136.2deg,#fff 0 2.4deg,transparent 2.4deg 27deg);
+  -webkit-mask:radial-gradient(circle,transparent 82%,#000 83%) ,conic-gradient(from -138deg,#000 277deg,transparent 0);-webkit-mask-composite:source-in;
+  mask:radial-gradient(farthest-side,transparent 82%,#000 83%),conic-gradient(from -138deg,#000 277deg,transparent 0);mask-composite:intersect;
+}
+.vol i{position:absolute;inset:11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 28%,#f5f2f1,#bdb7b5 46%,#7d7674);box-shadow:4px 6px 0 rgba(0,0,0,.45)}
+.vol i::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:46%;margin:-46% 0 0 -2.5px;margin-top:0;transform-origin:50% 0;transform:rotate(calc(45deg + var(--v,.7)*270deg));border-radius:3px;background:linear-gradient(transparent 26%,var(--ink) 26%)}
+.vol input:focus-visible+i{outline:3px solid #fff;outline-offset:4px}
+
+.glass{grid-area:glass;padding:12px 12px 9px;border-radius:8px;background:#080505;box-shadow:inset 0 2px 6px #000,0 1px 0 rgba(255,255,255,.17)}
+.bar{position:relative;height:22px;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(115deg,#2c2526 0 5px,#1c1718 5px 10px)}
+.bar b{position:absolute;inset:0 auto 0 0;width:100%;transform-origin:0 50%}
+#open{background:#6f6563;transition:transform .3s}
+#fill{background:#fff;transform:scaleX(0)}
+.bar i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#080505}
+.read{display:flex;justify-content:space-between;gap:10px;margin:7px 0 0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:#e9e4e2}
+
+.kick{grid-area:stomp;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:26px;padding:8px 0 6px}
+.led{justify-self:end;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a3236,#3d0a0d);box-shadow:0 0 0 3px #b3adab,0 0 0 4px #3a3334}
+.on .led{background:radial-gradient(circle at 40% 35%,#fff,#ff4a40 45%);box-shadow:0 0 0 3px #b3adab,0 0 22px 7px rgba(255,60,50,.75)}
+.stomp{position:relative;isolation:isolate;width:92px;height:92px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#2a2223;background:radial-gradient(circle at 37% 28%,#fff,#dcd7d5 24%,#a19a98 62%,#78706e);box-shadow:inset 0 0 0 5px rgba(255,255,255,.26),0 5px 0 #4d4645}
+.stomp::before{content:"";position:absolute;z-index:-1;inset:-13px;background:linear-gradient(140deg,#cbc5c3,#6a6260);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.stomp::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:inherit;box-shadow:inherit}
+.stomp svg{width:36px;height:36px;fill:currentColor}
+.stomp .halt,.want .stomp .go{display:none}
+.want .stomp .halt{display:block}
+.stomp:active:not(:disabled) svg,.want .stomp svg{transform:translateY(2px)}
+.stomp:active:not(:disabled)::after,.want .stomp::after{box-shadow:inset 0 0 0 5px rgba(255,255,255,.26),inset 0 0 14px 3px rgba(40,30,30,.5)}
+.stomp:disabled{cursor:progress}
+.stomp:disabled svg{opacity:.35}
+.hint{font-size:15px;font-weight:600;color:#ddd6d4}
+
+/* The setlist: guesses */
+.paper{position:relative;padding:26px 18px 16px;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(23,16,15,.055) 50%,transparent calc(50% + 9px)),var(--paper);box-shadow:9px 13px 0 var(--shade)}
+.paper::before{content:"";position:absolute;z-index:-1;inset:4px 2px -5px -3px;background:#e9e4e2;transform:rotate(-.7deg)}
+.tape{position:absolute;top:-13px;width:94px;height:29px;background:linear-gradient(#332c2d,#1b1617 48%,#2a2324);clip-path:polygon(0 5%,3% 20%,1% 36%,5% 52%,0 70%,4% 84%,2% 100%,97% 97%,100% 82%,96% 66%,99% 47%,96% 30%,100% 15%,98% 0)}
+.tape.a{left:calc(50% - 47px);transform:rotate(-2deg)}
+.tape.b{display:none}
+.bill{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;min-height:44px;margin-bottom:10px}
+h2{margin:0;font:400 27px/1.1 var(--hand)}
+.bill p{margin:0;font-weight:600;color:var(--pencil)}
+#bill{flex:none}
+#sceneBox{flex:0 1 236px}
+select{width:100%;height:44px;text-overflow:ellipsis;padding:0 34px 0 12px;border:2px solid var(--ink);border-radius:5px;font-weight:600;font-size:16px;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317100f' stroke-width='2'/%3E%3C/svg%3E") right 12px center/12px no-repeat #fff}
+.combo{position:relative}
+#q{width:100%;height:52px;padding:0 14px;border:2px solid var(--ink);border-radius:5px;background:#fff;font-size:18px;font-weight:600}
+#q:focus-visible{outline-offset:-1px}
+#q::placeholder{color:var(--pencil);opacity:1}
+#q[aria-expanded=true]{border-radius:5px 5px 0 0}
+#list{position:absolute;z-index:5;left:0;right:0;top:calc(100% - 2px);max-height:min(316px,44vh);overflow:auto;overscroll-behavior:contain;margin:0;padding:0;list-style:none;border:2px solid var(--ink);border-radius:0 0 5px 5px;background:#fff;box-shadow:6px 8px 0 rgba(23,16,15,.22)}
+#list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;min-height:44px;padding:9px 14px;line-height:1.3;cursor:pointer}
+#list b{font-weight:700}
+#list span{color:var(--pencil);font-weight:600}
+#list li[aria-selected=true]{background:var(--ink);color:#fff}
+#list li[aria-selected=true] span{color:#d9d3d1}
+#list .none{color:var(--pencil);cursor:default}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+#reveal .btns{margin-top:20px}
+.btn{min-height:48px;padding:6px 16px;border:2px solid var(--ink);border-radius:5px;background:#fff;font-weight:700;line-height:1.15}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{background:#efebe9}.btn.solid:hover{background:#3b3130}
+.btn:active{transform:translateY(2px)}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:26px;margin:12px 0 0}
+#say{margin:0;font-weight:600}
+.status:has(#say:empty){min-height:0;margin:0}
+#retry{min-height:44px}
+
+#set{list-style:none;margin:8px 0 0;padding:0}
+#set li{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:7px 2px;border-bottom:2px solid var(--line);color:var(--pencil)}
+#set li.now{border-color:var(--ink)}
+#set .t{display:block;font:400 21px/1.22 var(--hand);color:var(--ink)}
+#set .b{display:block;font-weight:600;font-size:16px}
+#set .n{flex:none;font-weight:700;font-size:15px;text-align:right}
+#set .now .n,#set .miss .n,#set .near .n,#set .hit .n{color:var(--ink)}
+.strike{
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 13C36 6 64 15 104 9s60 4 94-3' fill='none' stroke='%23c2131e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 52%/100% .62em no-repeat;
+}
+.hl{padding:.06em .32em;margin-left:-.32em;border-radius:.5em .2em .6em .15em/.2em .5em .2em .6em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--c),var(--c)) 0 0/100% 100% no-repeat;color:var(--ink)}
+.fresh .strike{animation:cross .3s ease-out both}
+.fresh .hl{animation:swipe .34s ease-out both}
+@keyframes cross{from{background-size:0 .62em}}
+@keyframes swipe{from{background-size:0 100%}}
+
+/* Reveal: the jewel case */
+#reveal{outline:0;padding-bottom:6px}
+.disc{display:grid;grid-template-columns:minmax(118px,38%) minmax(0,1fr);gap:18px;align-items:center}
+.case{position:relative;aspect-ratio:142/125;padding:2.4% 2.4% 2.4% 12.4%;border-radius:4px;background:linear-gradient(90deg,#2a2425,#0f0b0b 9%,#2f2829 10.5%,#141010 12%,#141010);box-shadow:6px 8px 0 rgba(23,16,15,.26)}
+.case::before{content:"";position:absolute;left:2.5%;top:5%;bottom:5%;width:5%;background:repeating-linear-gradient(#4b4243 0 2px,transparent 2px 6px)}
+.case img{display:block;width:100%;height:100%;object-fit:cover;background:radial-gradient(circle at 50% 50%,#141010 0 6%,#fff 6.5% 9%,#cfc9c7 9.5% 16%,#e9e5e4 16.5% 46%,#bdb6b4 46.5% 47.5%,#141010 48%)}
+.case::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(118deg,rgba(255,255,255,.34) 0 22%,transparent 22.4% 40%,rgba(255,255,255,.13) 40.4% 48%,transparent 48.4%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.disc h2{font-size:clamp(25px,3.1vw,38px);overflow-wrap:anywhere}
+.disc p{margin:0}
+.verdict{font-weight:700;margin-bottom:6px!important}
+.by{font-size:19px;font-weight:700;margin-top:5px!important}
+.alb{color:var(--pencil);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px!important;font-weight:700}
+.links a{padding:8px 0}
+#wait{margin:12px 0 0;font-weight:600;color:var(--pencil);font-variant-numeric:tabular-nums}
+.won .case{animation:drop .42s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes drop{from{transform:translateY(-34px) rotate(-7deg);opacity:0}}
+
+footer{color:#ffe3e3;font-size:15px;padding:6px 0 8px}
+footer p{margin:0}
+
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:26px 24px 22px;border:0;border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:9px 13px 0 var(--shade)}
+dialog::backdrop{background:rgba(40,0,4,.72)}
+dialog h2{margin-bottom:12px}
+dialog p,dialog ol{margin:0 0 12px}
+dialog ol{padding-left:22px}
+dialog li{margin-bottom:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.nums div{display:flex;flex-direction:column-reverse}
+.nums dd{margin:0;font:400 34px/1.1 var(--hand)}
+.nums dt{font-weight:600;color:var(--pencil)}
+.dist{display:grid;gap:5px;margin-bottom:20px}
+.dist div{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;font-weight:600}
+.dist b{display:block;min-width:30px;padding:2px 9px;background:var(--ink);color:#fff;text-align:right;font-weight:700}
+.dist .last b{background:var(--hit);color:var(--ink)}
+
+@media(min-width:680px){
+  .stage{grid-template-columns:clamp(248px,33vw,370px) minmax(0,1fr);gap:20px clamp(26px,4.4vw,62px);padding:16px clamp(18px,3.4vw,44px) 30px;align-items:start}
+  header{grid-column:1/-1}
+  .pedal{grid-template:"vol" auto "name" auto "glass" auto "stomp" 1fr/minmax(0,1fr);justify-items:center;gap:clamp(14px,1.9vw,24px);padding:clamp(24px,2.6vw,36px) clamp(18px,2.2vw,30px) clamp(26px,2.8vw,38px);border-radius:22px;text-align:center}
+  .pedal::before,.pedal::after{width:20px;height:36px;top:19%}
+  .screw{width:14px;height:14px}
+  .screw:nth-of-type(1),.screw:nth-of-type(3){left:11px}.screw:nth-of-type(2),.screw:nth-of-type(4){right:11px}
+  .screw:nth-of-type(1),.screw:nth-of-type(2){top:11px}.screw:nth-of-type(3),.screw:nth-of-type(4){bottom:17px}
+  h1{font-size:clamp(62px,8.3vw,97px)}
+  .name p{font-size:clamp(16px,1.5vw,18px)}
+  .vol{width:clamp(88px,9.6vw,112px);height:clamp(88px,9.6vw,112px)}
+  .vol i{inset:14%}
+  .glass,.kick{width:100%}
+  .bar{height:28px}
+  .kick{grid-template-columns:1fr;justify-items:center;gap:clamp(24px,2.7vw,34px);padding:0 0 6px}
+  .led{justify-self:center}
+  .stomp{width:clamp(98px,10.4vw,124px);height:clamp(98px,10.4vw,124px)}
+  .stomp::before{inset:-16px}
+  .stomp svg{width:44px;height:44px}
+  .hint{display:none}
+  .paper{padding:clamp(24px,3vw,38px) clamp(20px,3vw,40px) clamp(18px,2vw,26px)}
+  .tape{width:112px;height:34px;top:-2px}
+  .tape.a{left:-42px;transform:rotate(-38deg)}.tape.b{display:block;right:-42px;transform:rotate(35deg)}
+  h2{font-size:32px}
+  #set li{min-height:60px}
+  #set .t{font-size:clamp(22px,2.3vw,27px)}
+  footer{grid-column:2;padding-top:0}
+}
+@media(max-width:359px){
+  .modes span{padding:0 11px}
+  nav button{padding:0 7px}
+  nav{gap:0}
+  h1{font-size:44px}
+  .bill{flex-wrap:wrap}
+  #sceneBox{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="wires" aria-hidden="true"></svg>
+<div class="stage" id="stage">
+  <header>
+    <fieldset class="modes" id="modes" aria-label="Game mode">
+      <label><input type="radio" name="mode" value="daily" id="m-daily"><span>Daily</span></label>
+      <label><input type="radio" name="mode" value="endless" id="m-endless"><span>Endless</span></label>
+    </fieldset>
+    <nav><button type="button" id="openRules">How to play</button><button type="button" id="openStats">Stats</button></nav>
+  </header>
+
+  <section class="pedal" id="pedal" aria-label="Clip player">
+    <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+    <div class="name"><h1>Moshle</h1><p>Name the song in six tries</p></div>
+    <label class="vol" id="vol"><input type="range" id="volume" min="0" max="11" step="0.5" value="8" aria-label="Volume"><i></i><span aria-hidden="true">Volume</span></label>
+    <div class="glass">
+      <div class="bar" id="bar" aria-hidden="true"><b id="open"></b><b id="fill"></b><i style="left:6.25%"></i><i style="left:12.5%"></i><i style="left:25%"></i><i style="left:43.75%"></i><i style="left:68.75%"></i></div>
+      <p class="read"><span id="at">0:00</span><span id="cap">Loading</span></p>
+    </div>
+    <div class="kick">
+      <i class="led"></i>
+      <button type="button" class="stomp" id="play" aria-label="Play clip" disabled>
+        <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.6v16.8c0 .8.9 1.3 1.6.8l12.2-8.4c.6-.4.6-1.2 0-1.6L8.6 2.8C7.9 2.3 7 2.8 7 3.6z"/></svg>
+        <svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+      </button>
+      <span class="hint" id="hint">Play</span>
+    </div>
+  </section>
+
+  <main class="paper" id="paper">
+    <i class="tape a"></i><i class="tape b"></i>
+    <div class="bill">
+      <h2 id="bill">Daily</h2>
+      <p id="date"></p>
+      <div id="sceneBox" hidden>
+        <select id="scene" aria-label="Scene">
+          <option value="all">All scenes</option>
+          <option value="nu">Nu metal and alt metal</option>
+          <option value="punk">Punk and pop punk</option>
+          <option value="emo">Emo and post-hardcore</option>
+          <option value="core">Metalcore and modern metal</option>
+          <option value="hc">Hardcore</option>
+        </select>
+      </div>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <div class="combo">
+        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="Search by song or band" placeholder="Search by song or band" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <ul id="list" role="listbox" aria-label="Matching songs" hidden></ul>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="skip">Skip</button>
+        <button type="submit" class="btn solid" id="go">Submit</button>
+      </div>
+    </form>
+
+    <section id="reveal" tabindex="-1" aria-label="The answer" hidden>
+      <div class="disc">
+        <div class="case"><img id="art" alt=""></div>
+        <div>
+          <p class="verdict" id="verdict"></p>
+          <h2 id="rTitle"></h2>
+          <p class="by" id="rBand"></p>
+          <p class="alb" id="rAlbum"></p>
+          <p class="links"><a id="shop" target="_blank" rel="noopener">Deezer</a><a id="tube" target="_blank" rel="noopener">Find it on YouTube</a></p>
+        </div>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="share">Copy result</button>
+        <button type="button" class="btn solid" id="next">Next song</button>
+      </div>
+      <p id="wait"></p>
+    </section>
+
+    <div class="status"><p id="say" role="status"></p><button type="button" class="btn" id="retry" hidden>Try again</button></div>
+    <ol id="set" aria-label="Your guesses"></ol>
+  </main>
+  <footer><p>Clips are official 30-second previews, streamed from Deezer, with Apple Music as backup.</p></footer>
+</div>
+
+<dialog id="rules" aria-labelledby="rulesT">
+  <h2 id="rulesT">How to play</h2>
+  <ol>
+    <li>Hit the footswitch to hear the first second of the clip.</li>
+    <li>Search for the song and submit it, or skip. Every miss or skip unlocks more: 2, 4, 7, 11, then 16 seconds.</li>
+    <li>You get six tries. A band marked in <span class="hl" style="--c:var(--near);margin:0">yellow</span> means right band, wrong song.</li>
+  </ol>
+  <p><b>Daily</b> is one song a day, with a streak to protect. <b>Endless</b> keeps going, and you can narrow it to one scene.</p>
+  <p>Clips come from official previews, so most start partway into the song instead of at the intro.</p>
+  <button type="button" class="btn solid" data-close>Got it</button>
+</dialog>
+
+<dialog id="stats" aria-labelledby="statsT">
+  <h2 id="statsT">Stats</h2>
+  <dl class="nums" id="nums"></dl>
+  <div class="dist" id="dist"></div>
+  <button type="button" class="btn solid" data-close>Close</button>
+</dialog>
+
+<script>
+{
+/* ---------- Songs: scene | band | title | year | Apple track number | Deezer track number | seconds of near silence to skip ---------- */
+const DATA = `
+nu|Linkin Park|In the End|2000|528437613|676183
+nu|Linkin Park|Numb|2003|528437514|14629005
+nu|Linkin Park|One Step Closer|2000|528437411|676162
+nu|Linkin Park|Crawling|2000|528437426|676171
+nu|Linkin Park|Papercut|2000|528436568|676159
+nu|Linkin Park|Faint|2003|528437024|14628999
+nu|Linkin Park|Breaking the Habit|2003|528437026|14629001
+nu|Linkin Park|Somewhere I Belong|2003|528437020|14628995
+nu|Linkin Park|What I've Done|2007|528972242|676847
+nu|Linkin Park|Bleed It Out|2007|590424164|676840
+nu|Linkin Park|Given Up|2007||676836
+nu|Linkin Park|The Emptiness Machine|2024||3068802261
+nu|Korn|Freak on a Leash|1998||134523750
+nu|Korn|Blind|1994|423045744|13378870
+nu|Korn|Falling Away from Me|1999|1831584736|15175502
+nu|Korn|Got the Life|1998|1831584737|134523754
+nu|Korn|Here to Stay|2002|1831584549|15489767
+nu|Korn|Coming Undone|2005|1594715396|1549660202
+nu|Korn|Twisted Transistor|2005||1549660122
+nu|Limp Bizkit|Break Stuff|1999|1443925862|94613616
+nu|Limp Bizkit|Rollin' (Air Raid Vehicle)|2000|1440847024|104011168
+nu|Limp Bizkit|Nookie|1999||94613610
+nu|Limp Bizkit|My Way|2000|1440847019|104011166
+nu|Limp Bizkit|Take a Look Around|2000|1440847271|104011176
+nu|Limp Bizkit|Re-Arranged|1999|1443925867|94613618
+nu|Deftones|Change (In the House of Flies)|2000|1099848811|846705
+nu|Deftones|My Own Summer (Shove It)|1997|1099843209|778452
+nu|Deftones|Be Quiet and Drive (Far Away)|1997|1099843334|778493
+nu|Deftones|Digital Bath|2000|1099848723|846697
+nu|Deftones|Cherry Waves|2006|1099850847|772771
+nu|Deftones|Diamond Eyes|2010|1099844627|5896910
+nu|Deftones|Sextape|2010|368559241|5896917
+nu|System of a Down|Chop Suey!|2001|273714640|15523781
+nu|System of a Down|Toxicity|2001|273714713|13132950
+nu|System of a Down|Aerials|2001|273714765|15523799
+nu|System of a Down|B.Y.O.B.|2005||559789
+nu|System of a Down|Sugar|1998|158528586|3340663321
+nu|System of a Down|Lonely Day|2005|159457722|546578
+nu|System of a Down|Hypnotize|2005|159457273|561753
+nu|Slipknot|Duality|2004|927744252|43785041
+nu|Slipknot|Wait and Bleed|1999|927731733|4197811
+nu|Slipknot|Psychosocial|2008|926187670|1195560
+nu|Slipknot|Before I Forget|2004|927744257|3819914
+nu|Slipknot|Left Behind|2001|927744788|14499433
+nu|Slipknot|Snuff|2008|926187677|1195567
+nu|Slipknot|Unsainted|2019||727923492
+nu|Papa Roach|Last Resort|2000|1492001883|620289122
+nu|Papa Roach|Between Angels and Insects|2000|1492002098|620289152
+nu|Papa Roach|Getting Away with Murder|2004|1440825651|103804230
+nu|Papa Roach|Scars|2004|1440825655|103804236
+nu|P.O.D.|Alive|2001|1570324267|740312
+nu|P.O.D.|Youth of the Nation|2001|300206618|4087048
+nu|P.O.D.|Boom|2001|300206617|4087047
+nu|Disturbed|Down with the Sickness|2000||663984
+nu|Disturbed|Stupify|2000||663982
+nu|Disturbed|Stricken|2005|1030228537|788807
+nu|Disturbed|Indestructible|2008|1029755290|827969
+nu|Static-X|Push It|1999|302200755|6631972
+nu|Mudvayne|Dig|2000||830067
+nu|Mudvayne|Happy?|2005|159108652|556809
+nu|Drowning Pool|Bodies|2001|1440777727|80274568
+nu|Godsmack|I Stand Alone|2002|1440733705|377154021
+nu|Evanescence|Bring Me to Life|2003|1440666111|80274512
+nu|Evanescence|Going Under|2003|6810408190|80274510
+nu|Incubus|Pardon Me|1999|187454524|14876855
+nu|Incubus|Drive|1999|187454421|14876844
+nu|Rage Against the Machine|Killing in the Name|1992||15177096
+nu|Rage Against the Machine|Bulls on Parade|1996||7675196
+nu|Rage Against the Machine|Guerrilla Radio|1999||15178643
+nu|Rage Against the Machine|Sleep Now in the Fire|1999|192816780|15176223
+nu|Rage Against the Machine|Testify|1999|192816689|15178447
+nu|Alien Ant Farm|Smooth Criminal|2001|1471580687|3849304721
+nu|Crazy Town|Butterfly|1999|203304621|13144759
+nu|Trapt|Headstrong|2002|301126021|4091624
+nu|Chevelle|The Red|2002|270139035|541867
+nu|Chevelle|Send the Pain Below|2002|270139033|541865
+nu|Breaking Benjamin|The Diary of Jane|2006|1440872262|130132899
+nu|Breaking Benjamin|So Cold|2004|1440809397|13711277
+nu|Three Days Grace|Animal I Have Become|2006|388130656|10199904
+nu|Three Days Grace|I Hate Everything About You|2003|298376639|541012
+nu|Staind|Mudshovel|1999||6624275
+nu|Powerman 5000|When Worlds Collide|1999|1440799713|2529779
+nu|Orgy|Blue Monday|1998|302196515|6640855
+nu|Coal Chamber|Loco|1997||1855499917
+nu|Rob Zombie|Dragula|1998|1440829737|2307303
+nu|White Zombie|More Human than Human|1995|1443724558|2177206
+nu|Saliva|Click Click Boom|2001|1423175286|538405542
+nu|Adema|Giving In|2001|298427046|969311
+nu|Taproot|Poem|2002|300964911|4087126
+nu|Spineshank|New Disease|2000||2693338
+nu|Sevendust|Denial|1999|311283791|3675498
+nu|Sepultura|Roots Bloody Roots|1996|576936082|717542
+nu|Flyleaf|I'm So Sick|2005|1473620826|1761335287
+nu|Flyleaf|All Around Me|2005|1473620839|1761335347
+nu|Skillet|Monster|2009|668404139|4116951
+nu|Hollywood Undead|Undead|2008|1442888132|2712931
+nu|Kittie|Brackish|1999||64970886
+nu|Audioslave|Cochise|2002|208294752|851046
+nu|Tool|Schism|2001|1474185654|722078532
+nu|A Perfect Circle|Judith|2000|723347215|3135442
+nu|Hoobastank|Crawling in the Dark|2001|1434528710|1017079362
+nu|Red|Breathe into Me|2006|373429748|6118230
+nu|Nonpoint|Bullet with a Name|2005|1586034877|1651378442
+nu|Ill Niño|How Can I Live|2003||3583546
+punk|Green Day|Basket Case|1994|1160082180|678044
+punk|Green Day|Longview|1994||678038
+punk|Green Day|When I Come Around|1994|1160082350|678053
+punk|Green Day|Welcome to Paradise|1994|1160082104|678040
+punk|Green Day|Brain Stew|1995||3599697
+punk|Green Day|American Idiot|2004||773367
+punk|Green Day|Holiday|2004|1161539473|715954
+punk|Green Day|Jesus of Suburbia|2004||773379
+punk|blink-182|Dammit|1997|1531763457|2267825
+punk|blink-182|What's My Age Again?|1999|1444118643|552496552
+punk|blink-182|All the Small Things|1999|1444118647|552496582
+punk|blink-182|The Rock Show|2001|1443272082|125173836
+punk|blink-182|First Date|2001|1443271942|125173830
+punk|blink-182|Stay Together for the Kids|2001|1440845008|125173838
+punk|blink-182|Feeling This|2003|1442997227|127673043
+punk|blink-182|I Miss You|2003|1440846785|127673047
+punk|The Offspring|Self Esteem|1994|1485034811|378299601
+punk|The Offspring|Come Out and Play|1994|1485034810|378299591
+punk|The Offspring|The Kids Aren't Alright|1998|1440881625|137233986
+punk|The Offspring|Pretty Fly (For a White Guy)|1998|1440881518|137233982
+punk|The Offspring|Gone Away|1997|1440901678|137234160
+punk|The Offspring|You're Gonna Go Far, Kid|2008|1443721398|137234202
+punk|Rise Against|Savior|2008|1440852127|7419123
+punk|Rise Against|Give It All|2004|1440852770|1567788
+punk|Rise Against|Prayer of the Refugee|2006|1440858616|7472037
+punk|Rise Against|Ready to Fall|2006|1440858505|7472034
+punk|Rise Against|Swing Life Away|2004|1440852777|1567793
+punk|Rancid|Ruby Soho|1995|1702711399|2411614445
+punk|Rancid|Time Bomb|1995|1702711183|2411614395
+punk|Rancid|Fall Back Down|2003|1485058350|378374951
+punk|NOFX|Linoleum|1994|1485034321|378243751|4
+punk|Bad Religion|American Jesus|1993|1485011080|378129111
+punk|Bad Religion|Infected|1994|1485011856|378132221
+punk|Bad Religion|Sorrow|2002|1485040394|378282861
+punk|Pennywise|Bro Hymn|1991|1485042609|378296181
+punk|Pennywise|Alien|1999|1485037977|378276521
+punk|AFI|Miss Murder|2006|1440785041|2253494
+punk|AFI|Girl's Not Grey|2003|1440797579|88380247
+punk|AFI|The Leaving Song Pt. II|2003||88380239
+punk|AFI|Silver and Cold|2003|1440797464|88380243
+punk|Sum 41|Fat Lip|2001|1440764303|1125079
+punk|Sum 41|In Too Deep|2001|1440921233|1125083
+punk|Sum 41|Motivation|2001|1440921223|1125081
+punk|Sum 41|Still Waiting|2002|1440764181|1762545277
+punk|Sum 41|The Hell Song|2002|1440764294|1762545247
+punk|Sum 41|Pieces|2004|1449912112|623736452
+punk|Good Charlotte|The Anthem|2002|288051950|13140493
+punk|Good Charlotte|Lifestyles of the Rich & Famous|2002|288051955|13140494
+punk|Good Charlotte|Girls & Boys|2002|288051977|13140497
+punk|Simple Plan|I'm Just a Kid|2002|206963139|477008492
+punk|Simple Plan|Welcome to My Life|2004|27295873|715704
+punk|New Found Glory|My Friends Over You|2002|1473976144|720608882
+punk|New Found Glory|All Downhill from Here|2004|1449658806|620272652
+punk|New Found Glory|Hit or Miss|2000|1440755009|2447070
+punk|Yellowcard|Ocean Avenue|2003|725822641|3361193
+punk|Yellowcard|Way Away|2003|725822595|3361191
+punk|Jimmy Eat World|The Middle|2001|1450030115|623714212
+punk|Jimmy Eat World|Sweetness|2001|1450030117|623714232
+punk|All Time Low|Dear Maria, Count Me In|2007|1550005022|6249577
+punk|All Time Low|Weightless|2009||6258372
+punk|The All-American Rejects|Swing, Swing|2002|1459937068|666113222
+punk|The All-American Rejects|Dirty Little Secret|2005|6789737479|1048559972
+punk|The All-American Rejects|Move Along|2005|6789737481|702857552
+punk|Boys Like Girls|The Great Escape|2006|276649797|538948
+punk|Bowling for Soup|Girl All the Bad Guys Want|2002|418437027|63334975
+punk|Bowling for Soup|1985|2004|271371090|2454457
+punk|Lit|My Own Worst Enemy|1999||967040
+punk|Goldfinger|Superman|1997|254825686|13206059
+punk|Millencolin|No Cigar|2000|1485032585|378254041
+punk|Dropkick Murphys|I'm Shipping Up to Boston|2005|1485050464|378350101
+punk|Flogging Molly|Drunken Lullabies|2002|1880752442|3872011271
+punk|Alkaline Trio|Stupid Kid|2001|1435174447|3815662842
+punk|The Distillers|Drain the Blood|2003|2897896|3884813
+punk|Against Me!|I Was a Teenage Anarchist|2010|1768800279|2997574541
+punk|Billy Talent|Try Honesty|2003|79565869|661962
+punk|Billy Talent|Red Flag|2006|160346621|713380
+punk|Billy Talent|Fallen Leaves|2006|160346639|713395
+punk|The Story So Far|Quicksand|2011|1798571600|3272689661
+punk|The Story So Far|Nerve|2015|1798572084|3272709271
+punk|Neck Deep|In Bloom|2017|1238959762|392155122
+punk|Neck Deep|December|2015||3663886712
+punk|Neck Deep|Can't Kick Up the Roots|2015|1091681948|105716966
+punk|The Wonder Years|Came Out Swinging|2011|1847999746|90362227
+punk|The Wonder Years|Passing Through a Screen Door|2013||65780518
+punk|State Champs|Secrets|2015|1798815186|3272640831
+punk|Real Friends|I've Given Up on You|2013|1553606880|1008460212
+punk|Knuckle Puck|Untitled|2015|1675498191|3786259732
+punk|Four Year Strong|Wasting Time (Eternal Summer)|2010|1440770709|5471308
+punk|Four Year Strong|Heroes Get Remembered, Legends Never Die|2007|1724033593|2606031842
+punk|Less Than Jake|All My Best Friends Are Metalheads|1998|724535476|3136977
+punk|Reel Big Fish|Sell Out|1996|254840275|13159683
+punk|Unwritten Law|Seein' Red|2002|1440908480|2265186
+punk|American Hi-Fi|Flavor of the Weak|2001|1443801763|623721592
+punk|Motion City Soundtrack|Everything Is Alright|2005|1485043210|378298901
+punk|MxPx|Responsibility|2000|1443596980|2514930
+emo|My Chemical Romance|Welcome to the Black Parade|2006|209388682|676573
+emo|My Chemical Romance|Helena|2004|1156311432|785938
+emo|My Chemical Romance|I'm Not Okay (I Promise)|2004||785961
+emo|My Chemical Romance|Teenagers|2006|209388998|676590
+emo|My Chemical Romance|Famous Last Words|2006|209389069|676594
+emo|My Chemical Romance|The Ghost of You|2004|1156311444|785965
+emo|My Chemical Romance|Dead!|2006|209388499|676563
+emo|My Chemical Romance|Na Na Na (Na Na Na Na Na Na Na Na Na)|2010|396793727|7718385
+emo|My Chemical Romance|Thank You for the Venom|2004|1156311450|785982
+emo|Fall Out Boy|Sugar, We're Goin Down|2005|1440749374|1138247
+emo|Fall Out Boy|Dance, Dance|2005|1440749367|1138246
+emo|Fall Out Boy|Thnks fr th Mmrs|2007|1440787031|911496
+emo|Fall Out Boy|This Ain't a Scene, It's an Arms Race|2007|1440786798|911492
+emo|Fall Out Boy|Grand Theft Autumn / Where Is Your Boy|2003|76159749|804595
+emo|Panic! at the Disco|I Write Sins Not Tragedies|2005||3659829
+emo|Paramore|Misery Business|2007|604804763|3829140
+emo|Paramore|crushcrushcrush|2007|604804767|3829144
+emo|Paramore|That's What You Get|2007|604804761|3829138
+emo|Paramore|Decode|2008|1573650009|2723257
+emo|Paramore|Ignorance|2009|604800415|4288422
+emo|Paramore|Emergency|2005|606661209|804845
+emo|Taking Back Sunday|Cute Without the "E" (Cut from the Team)|2002|1576798130|398515712
+emo|Taking Back Sunday|MakeDamnSure|2006|1585055686|1363219092
+emo|Taking Back Sunday|A Decade Under the Influence|2004|1440946662|388976681
+emo|The Used|The Taste of Ink|2002||6277993
+emo|The Used|Buried Myself Alive|2002|283074537|6277999
+emo|The Used|All That I've Got|2004||3614579
+emo|The Used|Take It Away|2004|63816260|3614576
+emo|The Used|The Bird and the Worm|2007|254115685|772449
+emo|Thursday|Understanding in a Car Crash|2001|1568409528|1377625542
+emo|Thrice|All That's Left|2003|1440789277|2508343
+emo|Thrice|The Artist in the Ambulance|2003|1440789630|2508350
+emo|Saosin|Voices|2006|719001425|3113126
+emo|Saosin|Seven Years|2003|498973061|63292496
+emo|Finch|What It Is to Burn|2002|1440743518|2600967
+emo|Finch|Letters to You|2002|1440743260|2600956
+emo|Story of the Year|Until the Day I Die|2003|2417229|785398
+emo|Story of the Year|Anthem of Our Dying Day|2003|2417283|785405
+emo|Hawthorne Heights|Ohio Is for Lovers|2004|1558606028|1286084722
+emo|Hawthorne Heights|Saying Sorry|2006|1558593749|1286081722
+emo|Silverstein|My Heroine|2005|1558582055|1286105092
+emo|Silverstein|Smile in Your Sleep|2005|1558582045|1286105002
+emo|Senses Fail|Can't Be Saved|2006|1475931755|3785970842
+emo|Senses Fail|Buried a Lie|2004|1441449063|3786046392
+emo|Alexisonfire|This Could Be Anywhere in the World|2006||372639901
+emo|Alexisonfire|Young Cardinals|2009|1460314433|668118862
+emo|Underoath|A Boy Brushed Red Living in Black and White|2004|724489836|3091796
+emo|Underoath|Writing on the Walls|2006|718995871|3120433
+emo|Underoath|Reinventing Your Exit|2004|724489920|3091798
+emo|Chiodos|Baby, You Wouldn't Last a Minute on the Creek|2005|493498948|15978049
+emo|From First to Last|Note to Self|2004|1485042294|378294991
+emo|The Red Jumpsuit Apparatus|Face Down|2006|806224710|3119156
+emo|The Red Jumpsuit Apparatus|False Pretense|2006|1553838483|3119155
+emo|Mayday Parade|Jamie All Over|2007|1440915598|121591974
+emo|Mayday Parade|Jersey|2007|1440915807|121591980
+emo|Armor for Sleep|Car Underwater|2005|493466522|16000131|5
+emo|Escape the Fate|Situations|2006|1485043261|378299161
+emo|Escape the Fate|Not Good Enough for Truth in Cliché|2006|1485043389|378299231
+emo|Escape the Fate|This War Is Ours (The Guillotine II)|2008|1485043643|378314761
+emo|Falling in Reverse|The Drug in Me Is You|2011||378343181
+emo|Falling in Reverse|I'm Not a Vampire|2011|1485046677|378343191
+emo|Falling in Reverse|Popular Monster|2019||803968452
+emo|Pierce the Veil|King for a Day|2012||121922468
+emo|Pierce the Veil|Bulls in the Bronx|2012|1440941975|121922470
+emo|Pierce the Veil|Hell Above|2012|1440941956|121922464
+emo|Pierce the Veil|A Match into Water|2012|1881649061|121922466
+emo|Pierce the Veil|Hold On Till May|2012|1440942116|121922490
+emo|Pierce the Veil|Caraphernelia|2010|490906910|15618520
+emo|Pierce the Veil|Bulletproof Love|2010|490906919|15618524
+emo|Pierce the Veil|Circles|2016|1440950620|124599998
+emo|Pierce the Veil|Texas Is Forever|2016||124599984
+emo|Pierce the Veil|Pass the Nirvana|2022||2135303807
+emo|Pierce the Veil|Emergency Contact|2022||2135303827
+emo|Sleeping with Sirens|If You Can't Hang|2011|1675488723|3786033212
+emo|Sleeping with Sirens|Do It Now Remember It Later|2011|1675488721|3786033192
+emo|Sleeping with Sirens|If I'm James Dean, You're Audrey Hepburn|2010|1675492856|3802704712
+emo|Sleeping with Sirens|Kick Me|2014||378380871
+emo|Sleeping with Sirens|Scene Two - Roger Rabbit|2012|1675498466|3782949112
+emo|Black Veil Brides|Fallen Angels|2011|1440809385|11272716
+emo|Black Veil Brides|In the End|2012|1440852697|63172564
+emo|Black Veil Brides|Knives and Pens|2010|1522741540|1016224832
+emo|At the Drive-In|One Armed Scissor|2000|516380117|64814458
+emo|La Dispute|Such Small Hands|2008|1676942124|2188772857|5
+emo|Dayseeker|Sleeptalk|2019|1660432714|2075411147
+emo|Dayseeker|Without Me|2022||2186260377
+emo|Dance Gavin Dance|We Own the Night|2015|1675495320|3750836862
+emo|I See Stars|Running with Scissors|2016|1817468646|3391001161
+emo|Set It Off|Why Worry|2014|911196645|84292143
+core|Avenged Sevenfold|Bat Country|2005|65621021|3664340
+core|Avenged Sevenfold|Beast and the Harlot|2005|65620971|785828
+core|Avenged Sevenfold|Afterlife|2007|266024329|6278220
+core|Avenged Sevenfold|Almost Easy|2007|266024190|6278218
+core|Avenged Sevenfold|Nightmare|2010|378658742|6715839
+core|Avenged Sevenfold|Hail to the King|2013|672046531|70078209
+core|Avenged Sevenfold|Unholy Confessions|2003|898356745|6258340
+core|Bullet for My Valentine|Tears Don't Fall|2005||7675142
+core|Bullet for My Valentine|All These Things I Hate (Revolve Around Me)|2005|362420657|7675144
+core|Bullet for My Valentine|Scream Aim Fire|2008||5430321
+core|Bullet for My Valentine|Waking the Demon|2008|272199023|5430324
+core|Bullet for My Valentine|Your Betrayal|2010|363206509|5786401
+core|Killswitch Engage|My Curse|2006|214473244|660710
+core|Killswitch Engage|The End of Heartache|2004|214629024|2815339
+core|Killswitch Engage|My Last Serenade|2002|214476982|847236
+core|Killswitch Engage|In Due Time|2013|596457133|65533487
+core|Trivium|Pull Harder on the Strings of Your Martyr|2005||847140
+core|Trivium|In Waves|2011|446308614|13100213
+core|Trivium|The Heart from Your Hate|2017|1272940631|417068392
+core|Lamb of God|Redneck|2006||75172229
+core|Lamb of God|Laid to Rest|2004||2954720791
+core|All That Remains|This Calling|2006|1440928063|1761540237
+core|All That Remains|Two Weeks|2008|1440933193|1758875717
+core|Atreyu|Right Side of the Bed|2004|1440939882|381198041
+core|Atreyu|Ex's and Oh's|2006|1440940833|388977411
+core|Atreyu|Becoming the Bull|2007|1440768147|1762559897
+core|August Burns Red|Composure|2007|1538016125|1125240452
+core|August Burns Red|White Washed|2009|1538017362|1126127102
+core|Parkway Drive|Carrion|2007|1485044109|378299701
+core|Parkway Drive|Idols and Anchors|2007|1485044116|378299731
+core|Parkway Drive|Wild Eyes|2012|1485057043|378364121
+core|Parkway Drive|Vice Grip|2015|1062662604|378393141
+core|The Devil Wears Prada|Dez Moines|2009|313200889|3661857
+core|The Devil Wears Prada|Danger: Wildman|2009|313200895|3661859
+core|The Devil Wears Prada|Hey John, What's Your Name Again?|2007|1675495460|3808616332
+core|Bring Me the Horizon|Can You Feel My Heart|2013|1485070702|65245760
+core|Bring Me the Horizon|Shadow Moses|2013||65245766
+core|Bring Me the Horizon|Sleepwalking|2013|598282731|65245764
+core|Bring Me the Horizon|Throne|2015|1021582761|106746752
+core|Bring Me the Horizon|Happy Song|2015|1022197805|106746750
+core|Bring Me the Horizon|Drown|2014|1485060616|378385141
+core|Bring Me the Horizon|Chelsea Smile|2008||3794395522
+core|Bring Me the Horizon|It Never Ends|2010||3794456892
+core|Bring Me the Horizon|Pray for Plagues|2006||3750658992
+core|Bring Me the Horizon|MANTRA|2018|1450974970|618526912
+core|Bring Me the Horizon|Parasite Eve|2020|1814668288|1122999512
+core|Bring Me the Horizon|Teardrops|2020|1814668293|1122999522
+core|A Day to Remember|The Downfall of Us All|2009|1558595740|1286058172
+core|A Day to Remember|If It Means a Lot to You|2009|1558595763|1286058282
+core|A Day to Remember|I'm Made of Wax, Larry, What Are You Made Of?|2009|1558595745|1286058192
+core|A Day to Remember|Have Faith in Me|2009|1558595751|1286058222
+core|A Day to Remember|Mr. Highway's Thinking About the End|2009|1558595748|1286058212
+core|A Day to Remember|All I Want|2010|1558582135|1286025042
+core|A Day to Remember|All Signs Point to Lauderdale|2010||1286025092
+core|A Day to Remember|2nd Sucks|2010||1286025072
+core|A Day to Remember|Right Back at It Again|2013||812274092
+core|Asking Alexandria|The Final Episode (Let's Change the Channel)|2009||3388259741
+core|Asking Alexandria|Not the American Average|2009||3388259811
+core|Asking Alexandria|A Prophecy|2009||3388259831
+core|Asking Alexandria|To the Stage|2011||3388278801
+core|Asking Alexandria|The Death of Me|2013||3412821071
+core|Asking Alexandria|Alone in a Room|2017||3389613481
+core|Of Mice & Men|Second & Sebring|2010|1675498240|3786031172
+core|Of Mice & Men|O.G. Loko|2011||3802713212
+core|Of Mice & Men|The Depths|2012|1675505792|3802713202
+core|Of Mice & Men|You're Not Alone|2014|1675492039|3783087472
+core|Of Mice & Men|Would You Still Be There|2014|1675491853|3783087412
+core|Attack Attack!|Stick Stickly|2008||3783406482
+core|Miss May I|Hey Mister|2012|1675494479|3756679172
+core|Architects|Gravedigger|2014||378378401
+core|Architects|Doomsday|2017|1485076238|576270792
+core|Architects|Animals|2020||1090538082
+core|Motionless in White|Voices|2017|1209133199|356132221
+core|Motionless in White|Eternally Yours|2017|1209133303|356132261
+core|Motionless in White|Another Life|2019|1458937565|690236062
+core|Motionless in White|Masterpiece|2022|1613626163|1749777857
+core|Ice Nine Kills|The American Nightmare|2018||561881402
+core|Ice Nine Kills|Hip to Be Scared|2021|1765641593|1522724092
+core|I Prevail|Come and Get It|2016||134524050
+core|I Prevail|Hurricane|2019||653759772
+core|I Prevail|Breaking Down|2019||653759742
+core|I Prevail|Bow Down|2019||653759702
+core|Wage War|Stitch|2017|1440941138|389066071
+core|Wage War|Low|2019|1470142482|739407242
+core|Beartooth|In Between|2014|872815926|78189377
+core|Beartooth|The Lines|2014|872815923|78189374
+core|Beartooth|Hated|2016|1102861434|122722046
+core|Beartooth|Disease|2018|1407027197|764514752
+core|Crown the Empire|The Fallout|2012||3783852842
+core|Crown the Empire|Memories of a Broken Heart|2012|1675492633|3783852852
+core|We Came as Romans|To Plant a Seed|2009|490843578|85320708
+core|We Came as Romans|Hope|2013|663114142|82696648
+core|We Came as Romans|Darkbloom|2021|1610537000|1659255052
+core|Memphis May Fire|Vices|2012|1584252548|3725703802
+core|Memphis May Fire|No Ordinary Love|2014|1584252525|3783405602
+core|blessthefall|Hollow Bodies|2013|1440905831|134169958
+core|blessthefall|You Wear a Crown but You're No King|2013|1440905409|134169956
+core|The Amity Affliction|Pittsburgh|2014||103117394
+core|The Amity Affliction|Open Letter|2012||56851801
+core|Suicide Silence|You Only Live Once|2011||108673654
+core|Lorna Shore|To the Hellfire|2021||1378715952
+core|Spiritbox|Holy Roller|2020|1584622651|3750747702
+core|Spiritbox|Circle with Me|2021|1584622655|3750747742
+core|Bad Omens|Just Pretend|2022|1817382450|3390202191
+core|Bad Omens|THE DEATH OF PEACE OF MIND|2021||3390202151
+core|Bad Omens|Dethrone|2019||3391470581
+core|Sleep Token|The Summoning|2023|1669568232|2134778427
+core|Sleep Token|Take Me Back to Eden|2023|1669570010|2134778517
+core|Sleep Token|Alkaline|2021|1659203841|2064585997
+core|Sleep Token|Caramel|2025|1800533447|3330723971
+core|Jinjer|Pisces|2016|1183567528|137811203
+core|BABYMETAL|Gimme Chocolate!!|2014|1830273490|3465954141
+core|In This Moment|Blood|2012|1045524707|143848538
+core|Halestorm|I Miss the Misery|2012|513677117|17546558
+core|Halestorm|Love Bites (So Do I)|2012|513677115|17546556
+core|Five Finger Death Punch|The Bleeding|2007|1853950334|3663920392
+core|Gojira|Silvera|2016|1104432802|126338363
+core|Gojira|Stranded|2016|1104432807|126338367
+core|Polaris|The Remedy|2017||651408492
+core|Emmure|Solar Flare Homicide|2011||1286075532
+core|Electric Callboy|We Got the Moves|2021||1714359387
+core|Loathe|Two-Way Mirror|2020|1487438771|802762152
+core|Norma Jean|Memphis Will Be Laid to Waste|2002|723520741|3321137
+core|Fit for a King|When Everything Means Nothing|2018|1688261806|2287303667
+core|Periphery|Marigold|2016|1639115794|1861399847
+core|ERRA|Snowblood|2020||2934943011
+hc|Hatebreed|I Will Be Heard|2002|1440787474|2952094
+hc|Hatebreed|Perseverance|2002|1440787469|2952092
+hc|Hatebreed|Live for This|2003||1033148962
+hc|Hatebreed|Destroy Everything|2006|214975184|660685
+hc|Knocked Loose|Counting Worms|2016|1798815167|3272621131
+hc|Knocked Loose|Mistakes Like Fractures|2019|1798815716|3272678821
+hc|Knocked Loose|Deep in the Willow|2023||2318954575
+hc|Knocked Loose|Blinding Faith|2024|1732119917|2787874852
+hc|Knocked Loose|Suffocate|2024||2787874792
+hc|Turnstile|HOLIDAY|2021|1576430737|1461867072
+hc|Turnstile|BLACKOUT|2021|1576430194|1461867042
+hc|Turnstile|MYSTERY|2021|1576430193|1461867032
+hc|Turnstile|Generator|2018|1332022642|462255812
+hc|Turnstile|NEVER ENOUGH|2025|1805820909|4238186682
+hc|Turnstile|BIRDS|2025|1805821732|3402267141
+hc|Terror|Always the Hard Way|2006||1937316507
+hc|Terror|Keep Your Mouth Shut|2004||1227446
+hc|Comeback Kid|Wake the Dead|2005|1558581762|1286060292
+hc|Every Time I Die|We'rewolf|2007|262492158|800983
+hc|Every Time I Die|The New Black|2005|283334043|902833
+hc|Every Time I Die|Decayin' with the Boys|2014|1485060333|378385951
+hc|Refused|New Noise|1998|1485027943|378236081
+hc|Converge|Concubine|2001|493658145|16002362
+hc|Madball|Set It Off|1994||720142
+hc|Sick of It All|Step Down|1994||1857541137
+hc|Sick of It All|Scratch the Surface|1994|1350858585|1857541157
+hc|Agnostic Front|Gotta Go|1998|1485037662|378262821
+hc|H2O|What Happened?|2008|714850551|17532604
+hc|Biohazard|Punishment|1992|214474557|3583877
+hc|Earth Crisis|Firestorm|1993|6802455340|1286068302
+hc|Have Heart|Watch Me Rise|2006|714520289|544283212
+hc|The Ghost Inside|Engine 45|2012|1485004784|378173491
+hc|The Ghost Inside|Avalanche|2014|1485061032|378382851
+hc|Stick to Your Guns|Nobody|2015|1817192787|3410528061
+hc|Stick to Your Guns|Against Them All|2012|1820905156|3416608311
+hc|Gallows|In the Belly of a Shark|2006||378168161
+hc|Cancer Bats|Hail Destroyer|2008|1262643449|64935027
+hc|letlive.|Banshee (Ghost Fame)|2013|1062663271|378375431
+hc|Code Orange|Bleeding in the Blur|2017||139439779
+hc|Title Fight|27|2011|1880800183|3872280781
+hc|Poison the Well|Nerdy|1999|1802693970|3282832271
+hc|Glassjaw|Ape Dos Mil|2002|1242246455|4091616
+hc|Drain|California Cursed|2020||904720642
+hc|Scowl|Psychic Dance Routine|2023|1883780491|3890670111
+hc|SPEED|THE FIRST TEST|2024||3890992421
+hc|Kublai Khan TX|Antpile|2017||3725527672
+hc|Malevolence|Malicious Intent|2022||1654909282
+hc|Militarie Gun|Do It Faster|2023|1679641401|2330298775
+`;
+// Other spellings people are likely to type, keyed by title.
+const ALSO = {
+  'Thnks fr th Mmrs':'thanks for the memories', '2nd Sucks':'second sucks', "We'rewolf":'were wolf',
+  "Rollin' (Air Raid Vehicle)":'rolling', "Sugar, We're Goin Down":'going down', "Decayin' with the Boys":'decaying',
+  'crushcrushcrush':'crush crush crush', 'MakeDamnSure':'make damn sure', '1985':'nineteen eighty five', '27':'twenty seven',
+  "Seein' Red":'seeing red', 'O.G. Loko':'og loco', 'Sleeptalk':'sleep talk', 'Mudshovel':'mud shovel'
+};
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const HOSTED = /^https?:$/.test(location.protocol); // on a website, as opposed to a file opened from disk
+const CLIPS = [1, 2, 4, 7, 11, 16];
+const TRIES = CLIPS.length;
+const plain = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/['’‘"“”.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const squash = s => s.replace(/ /g, '');
+const secs = n => n === 1 ? '1 second' : `${n} seconds`;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const load = (key, or) => { try { const v = JSON.parse(localStorage.getItem('moshle.' + key)); return v ?? or; } catch { return or; } };
+const save = (key, v) => { try { localStorage.setItem('moshle.' + key, JSON.stringify(v)); } catch { /* private window: play on without saving */ } };
+
+const SONGS = DATA.trim().split('\n').map(line => {
+  const [scene, band, title, year, apple, deezer, quiet] = line.split('|');
+  const t = plain(title), b = plain(band);
+  return { scene, band, title, year: +year, apple, deezer, quiet: +quiet || 0, id: `${b}/${t}`, t, b, hay: ` ${t} ${b} ${plain(ALSO[title] || '')}` };
+});
+const BY_ID = new Map(SONGS.map(s => [s.id, s]));
+
+/* ---------- Choosing songs ---------- */
+const random = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+// The daily running order is a fixed shuffle, so everyone with this file gets the same song on the same date.
+const ORDER = (() => {
+  const roll = random(1999), a = SONGS.map((_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+})();
+const dayNumber = () => { const d = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 21)) / 864e5); };
+const dailySong = no => SONGS[ORDER[((no - 2) % SONGS.length + SONGS.length) % SONGS.length]];
+function randomSong() {
+  const pool = SONGS.filter(s => scene === 'all' || s.scene === scene);
+  const seen = load('seen', []).filter(id => pool.some(s => s.id === id));
+  const recent = new Set(seen.slice(-Math.floor(pool.length * .75)));
+  const open = pool.filter(s => !recent.has(s.id));
+  return open[Math.floor(Math.random() * open.length)];
+}
+
+/* ---------- Finding a clip: Deezer first, then Apple ---------- */
+// Apple's search leaves out every song marked explicit, so Apple is asked by exact track number and only searched as a last resort.
+// Both services answer a plain page through JSONP, which also works when this file is opened from disk.
+const jsonp = (url, wait = 6000) => new Promise((yes, no) => {
+  const name = 'moshle_' + Math.random().toString(36).slice(2), tag = document.createElement('script');
+  const end = (fn, v) => { clearTimeout(timer); tag.remove(); window[name] = () => {}; fn(v); };
+  const timer = setTimeout(() => end(no, new Error('timeout')), wait);
+  window[name] = data => end(yes, data);
+  tag.onerror = () => end(no, new Error('unreachable'));
+  tag.src = `${url}&callback=${name}`;
+  document.head.append(tag);
+});
+const fromApple = r => ({ band: r.artistName || '', title: r.trackName || '', album: r.collectionName || '', url: r.previewUrl, clean: r.trackExplicitness === 'cleaned',
+  art: (r.artworkUrl100 || '').replace(/\/\d+x\d+bb/, '/600x600bb'), link: r.trackViewUrl, shop: 'Apple Music', from: 0 });
+const fromDeezer = r => ({ band: r.artist?.name || '', title: r.title || '', album: r.album?.title || '', url: r.preview,
+  art: r.album?.cover_big || r.album?.cover_medium || '', link: r.link, shop: 'Deezer', from: 0 });
+
+const base = s => plain(s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')) || plain(s);
+const WRONG = /\b(live|remix|remixed|mix|karaoke|tribute|cover|covers|acoustic|instrumental|demo|orchestral|piano|lullaby|rendition|unplugged|stripped|reimagined|reanimated|sped up|slowed|8 bit|made famous|originally performed|in the style|re recorded|rerecorded|sessions?)\b/;
+const COMPILED = /\b(greatest|best of|hits|hitz|hit list|essentials?|collection|anthology|masters|solid gold|decade of|soundtrack|motion picture|now that|punk o rama|warped)\b/;
+const REISSUED = /\b(re recorded|anniversary|remaster(ed)?|reissue|re issue|deluxe|expanded|redux|revisited|version)\b/;
+// Picks the original studio recording out of a page of search results.
+function best(found, song) {
+  let top = null, high = 0;
+  found.forEach((c, i) => {
+    if (!c.url) return;
+    const b = plain(c.band), t = plain(c.title), mine = base(song.title), theirs = base(c.title);
+    let score = 0;
+    if (b === song.b) score += 50; else if (` ${b} `.includes(` ${song.b} `)) score += 30; else return;
+    if (t === song.t) score += 40; else if (theirs === mine) score += 30; else if (theirs.startsWith(mine + ' ')) score += 8; else return;
+    if (WRONG.test(t.replace(song.t, ' ').replace(mine, ' '))) score -= 45;
+    if (WRONG.test(plain(c.album).replace(song.t, ' ').replace(mine, ' '))) score -= 22;
+    if (COMPILED.test(plain(c.album))) score -= 9;
+    if (REISSUED.test(plain(`${c.album} ${c.title}`))) score -= 2;
+    if (c.clean) score -= 4;
+    score -= i * .3;
+    if (score > high) { high = score; top = c; }
+  });
+  return high > 20 ? top : null;
+}
+const APPLE = 'https://itunes.apple.com/', DEEZER = 'https://api.deezer.com/';
+const down = new Set(); // services that failed to answer or to play: asked last from then on
+const upFirst = ways => ways.sort((a, b) => down.has(a.shop) - down.has(b.shop));
+const waysToFind = s => upFirst([
+  s.deezer && { shop: 'Deezer', ask: async () => { const r = await jsonp(`${DEEZER}track/${s.deezer}?output=jsonp`); return r?.preview ? { ...fromDeezer(r), from: s.quiet } : null; } },
+  { shop: 'Deezer', ask: async () => best(((await jsonp(`${DEEZER}search?output=jsonp&limit=20&q=${encodeURIComponent(`${s.band} ${s.title.replace(/"/g, '')}`)}`)).data || []).map(fromDeezer), s) },
+  s.apple && { shop: 'Apple Music', ask: async () => { const r = (await jsonp(`${APPLE}lookup?country=US&id=${s.apple}`)).results?.[0]; return r?.previewUrl ? fromApple(r) : null; } },
+  { shop: 'Apple Music', ask: async () => best(((await jsonp(`${APPLE}search?country=US&media=music&entity=song&limit=20&term=${encodeURIComponent(`${s.band} ${s.title}`)}`)).results || []).map(fromApple), s) }
+].filter(Boolean));
+
+/* ---------- Round state ---------- */
+let mode = load('mode', 'daily') === 'endless' ? 'endless' : 'daily';
+let scene = load('scene', 'all');
+if (![...$('scene').options].some(o => o.value === scene)) scene = 'all';
+let round = null, chosen = null, options = [], active = -1, misfires = 0;
+
+const emptyStats = () => ({ played: 0, won: 0, run: 0, best: 0, dist: CLIPS.map(() => 0), last: 0 });
+const stats = { daily: { ...emptyStats(), ...load('stats.daily', {}) }, endless: { ...emptyStats(), ...load('stats.endless', {}) } };
+
+function start(fresh) {
+  stop();
+  audio.removeAttribute('src');
+  const r = { mode, log: [], hit: null, ready: false, failed: false };
+  if (mode === 'daily') {
+    r.no = dayNumber(); r.song = dailySong(r.no);
+    const kept = load('daily', null);
+    if (kept && kept.no === r.no && kept.id === r.song.id) r.log = kept.log;
+  } else {
+    const kept = fresh ? null : load('endless', null);
+    if (kept && BY_ID.has(kept.id) && kept.log.length < TRIES && !kept.log.some(g => g.kind === 'hit')) { r.song = BY_ID.get(kept.id); r.log = kept.log; }
+    else { r.song = randomSong(); keep(r); }
+  }
+  settle(r);
+  r.ways = waysToFind(r.song);
+  round = r; chosen = null; $('q').value = ''; close();
+  say(r.over ? '' : 'Loading the clip.');
+  draw();
+  cue(r);
+}
+const keep = r => save(r.mode, r.mode === 'daily' ? { no: r.no, id: r.song.id, log: r.log } : { id: r.song.id, log: r.log });
+const settle = r => { r.won = r.log.some(g => g.kind === 'hit'); r.over = r.won || r.log.length >= TRIES; };
+
+async function cue(r) {
+  r.ready = false; r.failed = false; r.hit = null;
+  paintPedal();
+  while (r.ways.length) {
+    const way = r.ways.shift(); let hit = null;
+    try { hit = await way.ask(); r.reached = true; down.delete(way.shop); } catch { down.add(way.shop); upFirst(r.ways); }
+    if (r !== round) return;
+    if (hit) {
+      r.hit = hit; r.way = way; r.at = Date.now(); r.ready = true; misfires = 0;
+      audio.src = hit.url;
+      if (!r.over && !r.log.length) say('Press play, then name the song.');
+      else if (!r.over) say(`You have ${secs(CLIPS[r.log.length])} of audio.`);
+      else say('');
+      draw();
+      return;
+    }
+  }
+  const missing = r.reached && !r.mute; // both services answered, but neither has this song
+  if (missing && r.mode === 'endless' && !r.log.length && misfires++ < 5) { start(true); return; } // move on quietly
+  r.failed = true;
+  say(missing ? r.mode === 'daily' ? 'This clip is unavailable right now. Try again, or switch to Endless.' : 'These clips are unavailable right now. Try again in a minute.'
+    : HOSTED ? 'The clip could not load. Check your connection. An ad blocker or a restricted network can also stop it.'
+    : 'The clip could not load. Check your connection. If this page is open inside another app, download the file and open it in your web browser.');
+  draw();
+}
+
+// Deezer's links stop working 15 minutes after they are handed out, so a page left open quietly fetches a new one.
+const LASTS = 12 * 60e3;
+const stale = r => r.hit?.shop === 'Deezer' && Date.now() - r.at > LASTS;
+async function freshen() {
+  const r = round;
+  if (!r?.ready || !stale(r) || want || r.renewing) return;
+  r.renewing = true;
+  const hit = await r.way.ask().catch(() => null);
+  r.renewing = false;
+  if (!hit || r !== round || want) return;
+  r.hit = hit; r.at = Date.now(); audio.src = hit.url;
+}
+setInterval(freshen, 30e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(); });
+
+function guess(song) {
+  const r = round;
+  if (!r || r.over) return;
+  const kind = !song ? 'skip' : song === r.song ? 'hit' : song.band === r.song.band ? 'near' : 'miss';
+  r.log.push(song ? { kind, id: song.id } : { kind });
+  settle(r); keep(r);
+  chosen = null; $('q').value = ''; close();
+  if (r.over) finish(r);
+  else say(`${{ skip: 'Skipped.', near: 'Right band, wrong song.', miss: 'Not it.' }[kind]} You now have ${secs(CLIPS[r.log.length])}.`);
+  draw(true);
+}
+
+function finish(r) {
+  const s = stats[r.mode];
+  s.played++;
+  if (r.won) { s.won++; s.dist[r.log.length - 1]++; s.run = r.mode === 'daily' && s.last !== r.no - 1 ? 1 : s.run + 1; } else s.run = 0;
+  s.best = Math.max(s.best, s.run);
+  if (r.mode === 'daily') s.last = r.no;
+  save('stats.' + r.mode, s);
+  if (r.mode === 'endless') save('seen', [...load('seen', []).filter(id => id !== r.song.id), r.song.id].slice(-SONGS.length));
+  say('');
+  stop(); play(); // the whole preview, as a reward
+  requestAnimationFrame(() => $('reveal').focus({ preventScroll: true }));
+}
+
+/* ---------- Audio ---------- */
+const audio = new Audio();
+audio.preload = 'auto';
+let want = false;
+const from = () => round?.hit?.from || 0;
+const limit = () => round.over ? Math.max(1, (audio.duration || 30) - from()) : CLIPS[round.log.length];
+const pulse = () => { document.body.classList.toggle('want', want); document.body.classList.toggle('on', want && !audio.paused && audio.readyState > 2); $('play').setAttribute('aria-label', want ? 'Stop clip' : 'Play clip'); $('hint').textContent = want ? 'Stop' : 'Play'; };
+
+function play() {
+  if (!round?.ready) return;
+  want = true; pulse();
+  try { audio.currentTime = from(); } catch { /* not loaded yet: it starts at the top */ }
+  audio.play().catch(e => { if (e.name !== 'AbortError') { want = false; pulse(); if (e.name === 'NotAllowedError' && !round.over) say('Press play again.'); } });
+}
+function stop() {
+  want = false;
+  audio.pause();
+  try { if (audio.getAttribute('src')) audio.currentTime = from(); } catch { /* nothing loaded */ }
+  pulse(); meter(0);
+}
+function follow() {
+  if (!round || audio.paused) return;
+  const t = Math.max(0, audio.currentTime - from());
+  if (t >= limit()) { stop(); return; }
+  meter(t);
+}
+const loop = () => { follow(); if (!audio.paused) requestAnimationFrame(loop); };
+audio.addEventListener('playing', () => { want = true; pulse(); requestAnimationFrame(loop); });
+audio.addEventListener('waiting', pulse);
+audio.addEventListener('timeupdate', follow); // keeps the cut-off honest in a background tab, where frames pause
+audio.addEventListener('loadedmetadata', () => { if (audio.currentTime < from()) audio.currentTime = from(); paintPedal(); }); // some phones ignore a start point set any earlier
+audio.addEventListener('ended', stop);
+audio.addEventListener('pause', () => { if (want && audio.paused) stop(); }); // the event arrives late, so check that nothing has started since
+audio.addEventListener('error', () => {
+  const r = round;
+  if (!r?.hit || !audio.getAttribute('src')) return;
+  const again = want; want = false; pulse();
+  if (stale(r)) r.ways.unshift(r.way); // only the link had run out: ask the same way again
+  else { r.mute = true; down.add(r.hit.shop); upFirst(r.ways); }
+  audio.removeAttribute('src');
+  cue(r).then(() => { if (again && r === round && r.ready) play(); });
+});
+
+function meter(t) {
+  const whole = round?.over ? limit() : CLIPS[TRIES - 1];
+  $('fill').style.transform = `scaleX(${Math.min(1, t / whole)})`;
+  $('at').textContent = `0:${String(Math.floor(t)).padStart(2, '0')}`;
+}
+const media = navigator.mediaSession;
+if (media) for (const [act, fn] of [['play', play], ['pause', stop], ['stop', stop], ['seekbackward', null], ['seekforward', null], ['seekto', null], ['previoustrack', null], ['nexttrack', null]]) { try { media.setActionHandler(act, fn); } catch { /* not supported here */ } }
+
+/* ---------- Drawing ---------- */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; // see-through, so the plain disc behind it shows
+let lost = ''; // the address of a cover that would not load
+$('art').addEventListener('error', () => { if ($('art').src === BLANK) return; lost = $('art').src; $('art').src = BLANK; $('art').alt = ''; });
+const say = t => { $('say').textContent = t; };
+
+function paintPedal() {
+  const r = round, n = r.log.length;
+  $('play').disabled = !r.ready;
+  $('open').style.transform = `scaleX(${r.over ? 1 : CLIPS[n] / CLIPS[TRIES - 1]})`;
+  $('bar').querySelectorAll('i').forEach(i => { i.hidden = r.over; });
+  $('cap').textContent = r.failed ? 'No clip' : !r.ready ? 'Loading' : r.over ? 'Full preview' : `${secs(CLIPS[n])} unlocked`;
+  if (audio.paused) meter(0);
+}
+
+function line(i, fresh) {
+  const r = round, g = r.log[i], li = el('li', g ? g.kind : i === r.log.length && !r.over ? 'now' : '');
+  if (g && g.id && BY_ID.has(g.id)) {
+    const s = BY_ID.get(g.id), t = el('span', 't'), b = el('span', 'b');
+    const title = el('span', g.kind === 'hit' ? 'hl' : 'strike', s.title), band = el('span', g.kind === 'near' ? 'hl' : '', s.band);
+    title.style.setProperty('--c', 'var(--hit)'); band.style.setProperty('--c', 'var(--near)');
+    t.append(title); b.append(band);
+    const both = el('span'); both.append(t, b);
+    li.append(both, el('span', 'n', { hit: 'Got it', near: 'Right band', miss: 'Not it' }[g.kind]));
+  } else if (g) li.append(el('span', '', 'Skipped'));
+  else li.append(el('span', '', li.className ? `Guess ${i + 1}` : ''), el('span', 'n', r.over ? '' : `${CLIPS[i]} s`));
+  if (fresh && i === r.log.length - 1) li.classList.add('fresh');
+  return li;
+}
+
+function draw(fresh) {
+  const r = round, n = r.log.length, daily = r.mode === 'daily';
+  $('m-' + r.mode).checked = true;
+  $('bill').textContent = daily ? `Daily no. ${Math.max(1, r.no)}` : 'Endless';
+  $('date').hidden = !daily; $('sceneBox').hidden = daily; $('scene').value = scene;
+  $('date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('form').hidden = r.over; $('reveal').hidden = !r.over; $('retry').hidden = !r.failed;
+  $('skip').textContent = n < TRIES - 1 ? `Skip (+${CLIPS[n + 1] - CLIPS[n]} s)` : 'Give up';
+  $('set').replaceChildren(...CLIPS.map((_, i) => line(i, fresh)));
+  if (r.over) reveal(r, fresh);
+  else if (media && window.MediaMetadata) media.metadata = new MediaMetadata({ title: 'Mystery clip', artist: 'Moshle' });
+  paintPedal();
+  wire();
+}
+
+const tidy = a => a.replace(/\s*[([][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|explicit|re-?issue|soundtrack)[^)\]]*[)\]]/gi, '').replace(/ - (Single|EP)$/i, '').trim();
+function reveal(r, fresh) {
+  const s = r.song, h = r.hit, album = h && !/greatest hits|best of|collection|now that/i.test(h.album) ? tidy(h.album) : '';
+  const run = r.won ? stats[r.mode].run : 0;
+  $('verdict').textContent = r.won ? `Named it in ${secs(CLIPS[r.log.length - 1])}${run > 1 ? `, ${run} in a row` : ''}` : 'That one got away';
+  $('rTitle').textContent = s.title;
+  $('rBand').textContent = s.band;
+  $('rAlbum').textContent = album ? `${s.year}, from ${album}` : s.year;
+  const art = h?.art && h.art !== lost ? h.art : BLANK;
+  if ($('art').src !== art) $('art').src = art;
+  $('art').alt = art !== BLANK && album ? `Cover of ${album}` : '';
+  $('shop').hidden = !h?.link;
+  if (h?.link) { $('shop').href = h.link; $('shop').textContent = `Open in ${h.shop}`; }
+  $('tube').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${s.band} ${s.title}`)}`;
+  $('next').textContent = r.mode === 'daily' ? 'Play Endless' : 'Next song';
+  $('wait').hidden = r.mode !== 'daily';
+  $('share').textContent = 'Copy result';
+  $('reveal').classList.toggle('won', !!fresh);
+  if (media && window.MediaMetadata) media.metadata = new MediaMetadata({ title: s.title, artist: s.band, album, artwork: h?.art ? [{ src: h.art, sizes: '600x600' }] : [] });
+  countdown();
+}
+
+// Cables run from the plugs on the pedal, under the setlist and off the stage.
+function wire() {
+  const page = document.body.getBoundingClientRect(), p = $('pedal').getBoundingClientRect(), g = $('paper').getBoundingClientRect();
+  const W = page.width, H = page.height, x0 = p.left - page.left, x1 = p.right - page.left, y0 = p.top - page.top, gx = g.right - page.left, gy = g.top - page.top;
+  const wide = W >= 680, size = wide ? 11 : 7;
+  const d = wide
+    ? [`M${x0 - 12} ${y0 + p.height * .19 + 18}C${x0 - 74} ${y0 + p.height * .19 + 18} ${x0 - 66} ${y0 + p.height * .56} ${x0 + 24} ${y0 + p.height * .8}S${x0 + 40} ${y0 + p.height + 120} -40 ${y0 + p.height + 64}`,
+       `M${x1 + 12} ${y0 + p.height * .19 + 18}C${x1 + 60} ${y0 + p.height * .19 + 18} ${x1 - 6} ${y0 + p.height * .5} ${x1 + 30} ${y0 + p.height * .66}S${gx - 150} ${g.bottom - page.top + 10} ${gx + 6} ${g.bottom - page.top - 80}S${W - 30} ${gy + 60} ${W + 40} ${gy + 120}`]
+    : [`M${x0 - 6} ${y0 + p.height * .27 + 13}C${x0 - 18} ${y0 + p.height * .27 + 13} ${x0 - 4} ${y0 + 180} -16 ${y0 + 230}`,
+       `M${x1 + 6} ${y0 + p.height * .27 + 13}C${x1 + 20} ${y0 + p.height * .27 + 20} ${x1 - 6} ${gy - 60} ${x1 - 60} ${gy + 60}`];
+  const svg = $('wires');
+  svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = d.map((path, i) => `<path class="sh" d="${path}" stroke-width="${size}"/><path class="co" d="${path}" stroke-width="${size}"/><path class="hi" d="${path}" stroke-width="${size * .22}"/>${i ? `<path class="sig" d="${path}" stroke-width="${size * .3}"/>` : ''}`).join('');
+}
+
+function countdown() {
+  if (!round || round.mode !== 'daily') return;
+  if (dayNumber() !== round.no && (round.over || !round.log.length)) { start(); return; }
+  if (!round.over) return;
+  const now = new Date(), left = Math.max(0, Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 1000));
+  const two = n => String(n).padStart(2, '0');
+  $('wait').textContent = `Next daily song in ${two(Math.floor(left / 3600))}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+}
+
+/* ---------- Search box ---------- */
+const near = (a, b, max) => { // edit distance, for typos such as "evanesence"
+  if (Math.abs(a.length - b.length) > max) return false;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (Math.min(...next) > max) return false;
+    row = next;
+  }
+  return row[b.length] <= max;
+};
+function search(text) {
+  const p = plain(text), words = p.split(' '), tight = squash(p);
+  if (!p) return [];
+  const used = new Set(round.log.map(g => g.id)), pool = SONGS.filter(s => !used.has(s.id));
+  const rank = s => s.t.startsWith(p) ? 6 : s.b.startsWith(p) ? 5 : ` ${s.t}`.includes(` ${p}`) ? 4 : ` ${s.b}`.includes(` ${p}`) ? 3
+    : words.every(w => s.hay.includes(' ' + w)) ? 2 : tight.length > 2 && squash(s.hay).includes(tight) ? 1 : 0;
+  let hits = pool.map(s => [rank(s), s]).filter(h => h[0]);
+  if (!hits.length) {
+    const fits = (w, x) => x.startsWith(w) || w.length > 3 && near(w, x.slice(0, Math.max(w.length, x.length < w.length + 3 ? x.length : w.length)), w.length > 6 ? 2 : 1);
+    hits = pool.filter(s => { const have = s.hay.trim().split(' '); return words.every(w => have.some(x => fits(w, x))); }).map(s => [1, s]);
+  }
+  return hits.sort((a, b) => b[0] - a[0]).slice(0, 40).map(h => h[1]);
+}
+function close() { options = []; active = -1; $('list').hidden = true; $('q').setAttribute('aria-expanded', 'false'); $('q').removeAttribute('aria-activedescendant'); }
+function suggest() {
+  options = search($('q').value); active = options.length ? 0 : -1;
+  const typed = !!plain($('q').value);
+  $('list').replaceChildren(...options.map((s, i) => { const li = el('li'); li.id = 'opt' + i; li.setAttribute('role', 'option'); li.append(el('b', '', s.title), el('span', '', s.band)); return li; }));
+  if (typed && !options.length) $('list').append(el('li', 'none', 'No match. Try the band name.'));
+  $('list').hidden = !typed; $('q').setAttribute('aria-expanded', String(typed));
+  $('list').scrollTop = 0;
+  point();
+}
+function point() {
+  [...$('list').children].forEach((li, i) => { if (options.length) li.setAttribute('aria-selected', String(i === active)); });
+  if (active >= 0) { $('q').setAttribute('aria-activedescendant', 'opt' + active); $('opt' + active).scrollIntoView({ block: 'nearest' }); }
+}
+function choose(i) { chosen = options[i]; $('q').value = `${chosen.title}, ${chosen.band}`; close(); say('Submit to lock it in.'); }
+
+$('q').addEventListener('input', () => { chosen = null; suggest(); });
+$('q').addEventListener('focus', () => { if (!chosen && $('q').value) suggest(); });
+$('q').addEventListener('blur', () => close());
+$('q').addEventListener('keydown', e => {
+  if ($('list').hidden || !options.length) { if (e.key === 'ArrowDown' && !chosen) suggest(); if (e.key === 'Escape') close(); return; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length; point(); }
+  else if (e.key === 'Enter') { e.preventDefault(); choose(active); }
+  else if (e.key === 'Escape') { e.preventDefault(); close(); }
+});
+$('list').addEventListener('pointerdown', e => e.preventDefault()); // keep focus in the box while a row is tapped
+$('list').addEventListener('click', e => { const i = [...$('list').children].indexOf(e.target.closest('li')); if (options[i]) { choose(i); $('q').focus({ preventScroll: true }); } });
+
+/* ---------- Controls ---------- */
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = plain($('q').value), exact = chosen ? [chosen] : SONGS.filter(s => p && s.t === p);
+  if (exact.length !== 1) { say(p ? 'Pick a song from the list so the guess counts.' : 'Search for a song first, or skip.'); $('q').focus(); return; }
+  if (round.log.some(g => g.id === exact[0].id)) { say('You already tried that one.'); return; }
+  guess(exact[0]);
+  if (matchMedia('(pointer:coarse)').matches) $('q').blur();
+});
+$('skip').addEventListener('click', () => guess(null));
+$('play').addEventListener('click', () => want ? stop() : play());
+$('retry').addEventListener('click', () => { round.ways = waysToFind(round.song); round.reached = round.mute = false; misfires = 0; say('Loading the clip.'); $('retry').hidden = true; cue(round); });
+$('next').addEventListener('click', () => { if (round.mode === 'daily') { mode = 'endless'; save('mode', mode); start(); } else start(true); });
+$('modes').addEventListener('change', e => { mode = e.target.value; save('mode', mode); start(); });
+$('scene').addEventListener('change', e => { scene = e.target.value; save('scene', scene); start(true); });
+
+$('share').addEventListener('click', async () => {
+  const r = round, box = { skip: '⬛', miss: '🟥', near: '🟨', hit: '🟩' };
+  const text = `Moshle ${r.mode === 'daily' ? `daily no. ${Math.max(1, r.no)}` : 'endless'}: ${r.won ? r.log.length : 'X'}/${TRIES}\n🔊${r.log.map(g => box[g.kind]).join('')}${'⬜'.repeat(TRIES - r.log.length)}${HOSTED ? '\n' + location.href.split(/[?#]/)[0] : ''}`;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch { /* shown below instead */ }
+    t.remove();
+  }
+  $('share').textContent = ok ? 'Copied' : 'Copy result';
+  if (!ok) say(text);
+  setTimeout(() => { $('share').textContent = 'Copy result'; }, 1800);
+});
+
+const loud = () => { const v = +$('volume').value; audio.volume = (v / 11) ** 1.6; $('vol').style.setProperty('--v', v / 11); $('volume').setAttribute('aria-valuetext', `${v} out of 11`); };
+$('volume').value = load('volume', 8);
+$('volume').addEventListener('input', () => { loud(); save('volume', +$('volume').value); });
+audio.volume = .5; if (audio.volume !== .5) $('vol').hidden = true; // iPhones only allow the hardware buttons
+loud();
+
+$('openRules').addEventListener('click', () => $('rules').showModal());
+$('openStats').addEventListener('click', () => {
+  const s = stats[round.mode], live = round.mode === 'daily' && s.last < dayNumber() - 1 ? 0 : s.run;
+  $('statsT').textContent = round.mode === 'daily' ? 'Daily stats' : 'Endless stats';
+  $('nums').replaceChildren(...[['Played', s.played], ['Won', s.played ? Math.round(s.won / s.played * 100) + '%' : '0%'], ['Streak', live], ['Best', s.best]].map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d; }));
+  const rows = [...s.dist.map((n, i) => [`${CLIPS[i]} s`, n]), ['Missed', s.played - s.won]], most = Math.max(1, ...rows.map(r => r[1]));
+  const last = round.over ? (round.won ? round.log.length - 1 : TRIES) : -1;
+  $('dist').replaceChildren(...rows.map(([k, n], i) => { const d = el('div', i === last ? 'last' : ''), b = el('b', '', n); b.style.width = `${n / most * 100}%`; d.append(el('span', '', k), b); return d; }));
+  $('stats').showModal();
+});
+for (const d of [$('rules'), $('stats')]) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+document.addEventListener('keydown', e => { // space bar works the footswitch
+  if (e.key !== ' ' || e.repeat || e.target.closest('input,select,button,a,dialog')) return;
+  e.preventDefault(); $('play').click();
+});
+
+new ResizeObserver(() => round && wire()).observe($('stage'));
+document.fonts?.ready.then(() => round && wire());
+setInterval(countdown, 1000);
+start();
+}
+</script>
+</body>
+</html>

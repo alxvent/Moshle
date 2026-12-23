@@ -1,0 +1,461 @@
+nu|Linkin Park|In the End|2000|528437613|676183
+nu|Linkin Park|Numb|2003|528437514|14629005
+nu|Linkin Park|One Step Closer|2000|528437411|676162
+nu|Linkin Park|Crawling|2000|528437426|676171
+nu|Linkin Park|Papercut|2000|528436568|676159
+nu|Linkin Park|Faint|2003|528437024|14628999
+nu|Linkin Park|Breaking the Habit|2003|528437026|14629001
+nu|Linkin Park|Somewhere I Belong|2003|528437020|14628995
+nu|Linkin Park|What I've Done|2007|528972242|676847
+nu|Linkin Park|Bleed It Out|2007|590424164|676840
+nu|Linkin Park|Given Up|2007||676836
+nu|Linkin Park|The Emptiness Machine|2024||3068802261
+nu|Korn|Freak on a Leash|1998||134523750
+nu|Korn|Blind|1994|423045744|13378870
+nu|Korn|Falling Away from Me|1999|1831584736|15175502
+nu|Korn|Got the Life|1998|1831584737|134523754
+nu|Korn|Here to Stay|2002|1831584549|15489767
+nu|Korn|Coming Undone|2005|1594715396|1549660202
+nu|Korn|Twisted Transistor|2005||1549660122
+nu|Limp Bizkit|Break Stuff|1999|1443925862|94613616
+nu|Limp Bizkit|Rollin' (Air Raid Vehicle)|2000|1440847024|104011168
+nu|Limp Bizkit|Nookie|1999||94613610
+nu|Limp Bizkit|My Way|2000|1440847019|104011166
+nu|Limp Bizkit|Take a Look Around|2000|1440847271|104011176
+nu|Limp Bizkit|Re-Arranged|1999|1443925867|94613618
+nu|Deftones|Change (In the House of Flies)|2000|1099848811|846705
+nu|Deftones|My Own Summer (Shove It)|1997|1099843209|778452
+nu|Deftones|Be Quiet and Drive (Far Away)|1997|1099843334|778493
+nu|Deftones|Digital Bath|2000|1099848723|846697
+nu|Deftones|Cherry Waves|2006|1099850847|772771
+nu|Deftones|Diamond Eyes|2010|1099844627|5896910
+nu|Deftones|Sextape|2010|368559241|5896917
+nu|System of a Down|Chop Suey!|2001|273714640|15523781
+nu|System of a Down|Toxicity|2001|273714713|13132950
+nu|System of a Down|Aerials|2001|273714765|15523799
+nu|System of a Down|B.Y.O.B.|2005||559789
+nu|System of a Down|Sugar|1998|158528586|3340663321
+nu|System of a Down|Lonely Day|2005|159457722|546578
+nu|System of a Down|Hypnotize|2005|159457273|561753
+nu|Slipknot|Duality|2004|927744252|43785041
+nu|Slipknot|Wait and Bleed|1999|927731733|4197811
+nu|Slipknot|Psychosocial|2008|926187670|1195560
+nu|Slipknot|Before I Forget|2004|927744257|3819914
+nu|Slipknot|Left Behind|2001|927744788|14499433
+nu|Slipknot|Snuff|2008|926187677|1195567
+nu|Slipknot|Unsainted|2019||727923492
+nu|Papa Roach|Last Resort|2000|1492001883|620289122
+nu|Papa Roach|Between Angels and Insects|2000|1492002098|620289152
+nu|Papa Roach|Getting Away with Murder|2004|1440825651|103804230
+nu|Papa Roach|Scars|2004|1440825655|103804236
+nu|P.O.D.|Alive|2001|1570324267|740312
+nu|P.O.D.|Youth of the Nation|2001|300206618|4087048
+nu|P.O.D.|Boom|2001|300206617|4087047
+nu|Disturbed|Down with the Sickness|2000||663984
+nu|Disturbed|Stupify|2000||663982
+nu|Disturbed|Stricken|2005|1030228537|788807
+nu|Disturbed|Indestructible|2008|1029755290|827969
+nu|Static-X|Push It|1999|302200755|6631972
+nu|Mudvayne|Dig|2000||830067
+nu|Mudvayne|Happy?|2005|159108652|556809
+nu|Drowning Pool|Bodies|2001|1440777727|80274568
+nu|Godsmack|I Stand Alone|2002|1440733705|377154021
+nu|Evanescence|Bring Me to Life|2003|1440666111|80274512
+nu|Evanescence|Going Under|2003|6810408190|80274510
+nu|Incubus|Pardon Me|1999|187454524|14876855
+nu|Incubus|Drive|1999|187454421|14876844
+nu|Rage Against the Machine|Killing in the Name|1992||15177096
+nu|Rage Against the Machine|Bulls on Parade|1996||7675196
+nu|Rage Against the Machine|Guerrilla Radio|1999||15178643
+nu|Rage Against the Machine|Sleep Now in the Fire|1999|192816780|15176223
+nu|Rage Against the Machine|Testify|1999|192816689|15178447
+nu|Alien Ant Farm|Smooth Criminal|2001|1471580687|3849304721
+nu|Crazy Town|Butterfly|1999|203304621|13144759
+nu|Trapt|Headstrong|2002|301126021|4091624
+nu|Chevelle|The Red|2002|270139035|541867
+nu|Chevelle|Send the Pain Below|2002|270139033|541865
+nu|Breaking Benjamin|The Diary of Jane|2006|1440872262|130132899
+nu|Breaking Benjamin|So Cold|2004|1440809397|13711277
+nu|Three Days Grace|Animal I Have Become|2006|388130656|10199904
+nu|Three Days Grace|I Hate Everything About You|2003|298376639|541012
+nu|Staind|Mudshovel|1999||6624275
+nu|Powerman 5000|When Worlds Collide|1999|1440799713|2529779
+nu|Orgy|Blue Monday|1998|302196515|6640855
+nu|Coal Chamber|Loco|1997||1855499917
+nu|Rob Zombie|Dragula|1998|1440829737|2307303
+nu|White Zombie|More Human than Human|1995|1443724558|2177206
+nu|Saliva|Click Click Boom|2001|1423175286|538405542
+nu|Adema|Giving In|2001|298427046|969311
+nu|Taproot|Poem|2002|300964911|4087126
+nu|Spineshank|New Disease|2000||2693338
+nu|Sevendust|Denial|1999|311283791|3675498
+nu|Sepultura|Roots Bloody Roots|1996|576936082|717542
+nu|Flyleaf|I'm So Sick|2005|1473620826|1761335287
+nu|Flyleaf|All Around Me|2005|1473620839|1761335347
+nu|Skillet|Monster|2009|668404139|4116951
+nu|Hollywood Undead|Undead|2008|1442888132|2712931
+nu|Kittie|Brackish|1999||64970886
+nu|Audioslave|Cochise|2002|208294752|851046
+nu|Tool|Schism|2001|1474185654|722078532
+nu|A Perfect Circle|Judith|2000|723347215|3135442
+nu|Hoobastank|Crawling in the Dark|2001|1434528710|1017079362
+nu|Red|Breathe into Me|2006|373429748|6118230
+nu|Nonpoint|Bullet with a Name|2005|1586034877|1651378442
+nu|Ill Niño|How Can I Live|2003||3583546
+punk|Green Day|Basket Case|1994|1160082180|678044
+punk|Green Day|Longview|1994||678038
+punk|Green Day|When I Come Around|1994|1160082350|678053
+punk|Green Day|Welcome to Paradise|1994|1160082104|678040
+punk|Green Day|Brain Stew|1995||3599697
+punk|Green Day|American Idiot|2004||773367
+punk|Green Day|Holiday|2004|1161539473|715954
+punk|Green Day|Jesus of Suburbia|2004||773379
+punk|blink-182|Dammit|1997|1531763457|2267825
+punk|blink-182|What's My Age Again?|1999|1444118643|552496552
+punk|blink-182|All the Small Things|1999|1444118647|552496582
+punk|blink-182|The Rock Show|2001|1443272082|125173836
+punk|blink-182|First Date|2001|1443271942|125173830
+punk|blink-182|Stay Together for the Kids|2001|1440845008|125173838
+punk|blink-182|Feeling This|2003|1442997227|127673043
+punk|blink-182|I Miss You|2003|1440846785|127673047
+punk|The Offspring|Self Esteem|1994|1485034811|378299601
+punk|The Offspring|Come Out and Play|1994|1485034810|378299591
+punk|The Offspring|The Kids Aren't Alright|1998|1440881625|137233986
+punk|The Offspring|Pretty Fly (For a White Guy)|1998|1440881518|137233982
+punk|The Offspring|Gone Away|1997|1440901678|137234160
+punk|The Offspring|You're Gonna Go Far, Kid|2008|1443721398|137234202
+punk|Rise Against|Savior|2008|1440852127|7419123
+punk|Rise Against|Give It All|2004|1440852770|1567788
+punk|Rise Against|Prayer of the Refugee|2006|1440858616|7472037
+punk|Rise Against|Ready to Fall|2006|1440858505|7472034
+punk|Rise Against|Swing Life Away|2004|1440852777|1567793
+punk|Rancid|Ruby Soho|1995|1702711399|2411614445
+punk|Rancid|Time Bomb|1995|1702711183|2411614395
+punk|Rancid|Fall Back Down|2003|1485058350|378374951
+punk|NOFX|Linoleum|1994|1485034321|378243751|4
+punk|Bad Religion|American Jesus|1993|1485011080|378129111
+punk|Bad Religion|Infected|1994|1485011856|378132221
+punk|Bad Religion|Sorrow|2002|1485040394|378282861
+punk|Pennywise|Bro Hymn|1991|1485042609|378296181
+punk|Pennywise|Alien|1999|1485037977|378276521
+punk|AFI|Miss Murder|2006|1440785041|2253494
+punk|AFI|Girl's Not Grey|2003|1440797579|88380247
+punk|AFI|The Leaving Song Pt. II|2003||88380239
+punk|AFI|Silver and Cold|2003|1440797464|88380243
+punk|Sum 41|Fat Lip|2001|1440764303|1125079
+punk|Sum 41|In Too Deep|2001|1440921233|1125083
+punk|Sum 41|Motivation|2001|1440921223|1125081
+punk|Sum 41|Still Waiting|2002|1440764181|1762545277
+punk|Sum 41|The Hell Song|2002|1440764294|1762545247
+punk|Sum 41|Pieces|2004|1449912112|623736452
+punk|Good Charlotte|The Anthem|2002|288051950|13140493
+punk|Good Charlotte|Lifestyles of the Rich & Famous|2002|288051955|13140494
+punk|Good Charlotte|Girls & Boys|2002|288051977|13140497
+punk|Simple Plan|I'm Just a Kid|2002|206963139|477008492
+punk|Simple Plan|Welcome to My Life|2004|27295873|715704
+punk|New Found Glory|My Friends Over You|2002|1473976144|720608882
+punk|New Found Glory|All Downhill from Here|2004|1449658806|620272652
+punk|New Found Glory|Hit or Miss|2000|1440755009|2447070
+punk|Yellowcard|Ocean Avenue|2003|725822641|3361193
+punk|Yellowcard|Way Away|2003|725822595|3361191
+punk|Jimmy Eat World|The Middle|2001|1450030115|623714212
+punk|Jimmy Eat World|Sweetness|2001|1450030117|623714232
+punk|All Time Low|Dear Maria, Count Me In|2007|1550005022|6249577
+punk|All Time Low|Weightless|2009||6258372
+punk|The All-American Rejects|Swing, Swing|2002|1459937068|666113222
+punk|The All-American Rejects|Dirty Little Secret|2005|6789737479|1048559972
+punk|The All-American Rejects|Move Along|2005|6789737481|702857552
+punk|Boys Like Girls|The Great Escape|2006|276649797|538948
+punk|Bowling for Soup|Girl All the Bad Guys Want|2002|418437027|63334975
+punk|Bowling for Soup|1985|2004|271371090|2454457
+punk|Lit|My Own Worst Enemy|1999||967040
+punk|Goldfinger|Superman|1997|254825686|13206059
+punk|Millencolin|No Cigar|2000|1485032585|378254041
+punk|Dropkick Murphys|I'm Shipping Up to Boston|2005|1485050464|378350101
+punk|Flogging Molly|Drunken Lullabies|2002|1880752442|3872011271
+punk|Alkaline Trio|Stupid Kid|2001|1435174447|3815662842
+punk|The Distillers|Drain the Blood|2003|2897896|3884813
+punk|Against Me!|I Was a Teenage Anarchist|2010|1768800279|2997574541
+punk|Billy Talent|Try Honesty|2003|79565869|661962
+punk|Billy Talent|Red Flag|2006|160346621|713380
+punk|Billy Talent|Fallen Leaves|2006|160346639|713395
+punk|The Story So Far|Quicksand|2011|1798571600|3272689661
+punk|The Story So Far|Nerve|2015|1798572084|3272709271
+punk|Neck Deep|In Bloom|2017|1238959762|392155122
+punk|Neck Deep|December|2015||3663886712
+punk|Neck Deep|Can't Kick Up the Roots|2015|1091681948|105716966
+punk|The Wonder Years|Came Out Swinging|2011|1847999746|90362227
+punk|The Wonder Years|Passing Through a Screen Door|2013||65780518
+punk|State Champs|Secrets|2015|1798815186|3272640831
+punk|Real Friends|I've Given Up on You|2013|1553606880|1008460212
+punk|Knuckle Puck|Untitled|2015|1675498191|3786259732
+punk|Four Year Strong|Wasting Time (Eternal Summer)|2010|1440770709|5471308
+punk|Four Year Strong|Heroes Get Remembered, Legends Never Die|2007|1724033593|2606031842
+punk|Less Than Jake|All My Best Friends Are Metalheads|1998|724535476|3136977
+punk|Reel Big Fish|Sell Out|1996|254840275|13159683
+punk|Unwritten Law|Seein' Red|2002|1440908480|2265186
+punk|American Hi-Fi|Flavor of the Weak|2001|1443801763|623721592
+punk|Motion City Soundtrack|Everything Is Alright|2005|1485043210|378298901
+punk|MxPx|Responsibility|2000|1443596980|2514930
+emo|My Chemical Romance|Welcome to the Black Parade|2006|209388682|676573
+emo|My Chemical Romance|Helena|2004|1156311432|785938
+emo|My Chemical Romance|I'm Not Okay (I Promise)|2004||785961
+emo|My Chemical Romance|Teenagers|2006|209388998|676590
+emo|My Chemical Romance|Famous Last Words|2006|209389069|676594
+emo|My Chemical Romance|The Ghost of You|2004|1156311444|785965
+emo|My Chemical Romance|Dead!|2006|209388499|676563
+emo|My Chemical Romance|Na Na Na (Na Na Na Na Na Na Na Na Na)|2010|396793727|7718385
+emo|My Chemical Romance|Thank You for the Venom|2004|1156311450|785982
+emo|Fall Out Boy|Sugar, We're Goin Down|2005|1440749374|1138247
+emo|Fall Out Boy|Dance, Dance|2005|1440749367|1138246
+emo|Fall Out Boy|Thnks fr th Mmrs|2007|1440787031|911496
+emo|Fall Out Boy|This Ain't a Scene, It's an Arms Race|2007|1440786798|911492
+emo|Fall Out Boy|Grand Theft Autumn / Where Is Your Boy|2003|76159749|804595
+emo|Panic! at the Disco|I Write Sins Not Tragedies|2005||3659829
+emo|Paramore|Misery Business|2007|604804763|3829140
+emo|Paramore|crushcrushcrush|2007|604804767|3829144
+emo|Paramore|That's What You Get|2007|604804761|3829138
+emo|Paramore|Decode|2008|1573650009|2723257
+emo|Paramore|Ignorance|2009|604800415|4288422
+emo|Paramore|Emergency|2005|606661209|804845
+emo|Taking Back Sunday|Cute Without the "E" (Cut from the Team)|2002|1576798130|398515712
+emo|Taking Back Sunday|MakeDamnSure|2006|1585055686|1363219092
+emo|Taking Back Sunday|A Decade Under the Influence|2004|1440946662|388976681
+emo|The Used|The Taste of Ink|2002||6277993
+emo|The Used|Buried Myself Alive|2002|283074537|6277999
+emo|The Used|All That I've Got|2004||3614579
+emo|The Used|Take It Away|2004|63816260|3614576
+emo|The Used|The Bird and the Worm|2007|254115685|772449
+emo|Thursday|Understanding in a Car Crash|2001|1568409528|1377625542
+emo|Thrice|All That's Left|2003|1440789277|2508343
+emo|Thrice|The Artist in the Ambulance|2003|1440789630|2508350
+emo|Saosin|Voices|2006|719001425|3113126
+emo|Saosin|Seven Years|2003|498973061|63292496
+emo|Finch|What It Is to Burn|2002|1440743518|2600967
+emo|Finch|Letters to You|2002|1440743260|2600956
+emo|Story of the Year|Until the Day I Die|2003|2417229|785398
+emo|Story of the Year|Anthem of Our Dying Day|2003|2417283|785405
+emo|Hawthorne Heights|Ohio Is for Lovers|2004|1558606028|1286084722
+emo|Hawthorne Heights|Saying Sorry|2006|1558593749|1286081722
+emo|Silverstein|My Heroine|2005|1558582055|1286105092
+emo|Silverstein|Smile in Your Sleep|2005|1558582045|1286105002
+emo|Senses Fail|Can't Be Saved|2006|1475931755|3785970842
+emo|Senses Fail|Buried a Lie|2004|1441449063|3786046392
+emo|Alexisonfire|This Could Be Anywhere in the World|2006||372639901
+emo|Alexisonfire|Young Cardinals|2009|1460314433|668118862
+emo|Underoath|A Boy Brushed Red Living in Black and White|2004|724489836|3091796
+emo|Underoath|Writing on the Walls|2006|718995871|3120433
+emo|Underoath|Reinventing Your Exit|2004|724489920|3091798
+emo|Chiodos|Baby, You Wouldn't Last a Minute on the Creek|2005|493498948|15978049
+emo|From First to Last|Note to Self|2004|1485042294|378294991
+emo|The Red Jumpsuit Apparatus|Face Down|2006|806224710|3119156
+emo|The Red Jumpsuit Apparatus|False Pretense|2006|1553838483|3119155
+emo|Mayday Parade|Jamie All Over|2007|1440915598|121591974
+emo|Mayday Parade|Jersey|2007|1440915807|121591980
+emo|Armor for Sleep|Car Underwater|2005|493466522|16000131|5
+emo|Escape the Fate|Situations|2006|1485043261|378299161
+emo|Escape the Fate|Not Good Enough for Truth in Cliché|2006|1485043389|378299231
+emo|Escape the Fate|This War Is Ours (The Guillotine II)|2008|1485043643|378314761
+emo|Falling in Reverse|The Drug in Me Is You|2011||378343181
+emo|Falling in Reverse|I'm Not a Vampire|2011|1485046677|378343191
+emo|Falling in Reverse|Popular Monster|2019||803968452
+emo|Pierce the Veil|King for a Day|2012||121922468
+emo|Pierce the Veil|Bulls in the Bronx|2012|1440941975|121922470
+emo|Pierce the Veil|Hell Above|2012|1440941956|121922464
+emo|Pierce the Veil|A Match into Water|2012|1881649061|121922466
+emo|Pierce the Veil|Hold On Till May|2012|1440942116|121922490
+emo|Pierce the Veil|Caraphernelia|2010|490906910|15618520
+emo|Pierce the Veil|Bulletproof Love|2010|490906919|15618524
+emo|Pierce the Veil|Circles|2016|1440950620|124599998
+emo|Pierce the Veil|Texas Is Forever|2016||124599984
+emo|Pierce the Veil|Pass the Nirvana|2022||2135303807
+emo|Pierce the Veil|Emergency Contact|2022||2135303827
+emo|Sleeping with Sirens|If You Can't Hang|2011|1675488723|3786033212
+emo|Sleeping with Sirens|Do It Now Remember It Later|2011|1675488721|3786033192
+emo|Sleeping with Sirens|If I'm James Dean, You're Audrey Hepburn|2010|1675492856|3802704712
+emo|Sleeping with Sirens|Kick Me|2014||378380871
+emo|Sleeping with Sirens|Scene Two - Roger Rabbit|2012|1675498466|3782949112
+emo|Black Veil Brides|Fallen Angels|2011|1440809385|11272716
+emo|Black Veil Brides|In the End|2012|1440852697|63172564
+emo|Black Veil Brides|Knives and Pens|2010|1522741540|1016224832
+emo|At the Drive-In|One Armed Scissor|2000|516380117|64814458
+emo|La Dispute|Such Small Hands|2008|1676942124|2188772857|5
+emo|Dayseeker|Sleeptalk|2019|1660432714|2075411147
+emo|Dayseeker|Without Me|2022||2186260377
+emo|Dance Gavin Dance|We Own the Night|2015|1675495320|3750836862
+emo|I See Stars|Running with Scissors|2016|1817468646|3391001161
+emo|Set It Off|Why Worry|2014|911196645|84292143
+core|Avenged Sevenfold|Bat Country|2005|65621021|3664340
+core|Avenged Sevenfold|Beast and the Harlot|2005|65620971|785828
+core|Avenged Sevenfold|Afterlife|2007|266024329|6278220
+core|Avenged Sevenfold|Almost Easy|2007|266024190|6278218
+core|Avenged Sevenfold|Nightmare|2010|378658742|6715839
+core|Avenged Sevenfold|Hail to the King|2013|672046531|70078209
+core|Avenged Sevenfold|Unholy Confessions|2003|898356745|6258340
+core|Bullet for My Valentine|Tears Don't Fall|2005||7675142
+core|Bullet for My Valentine|All These Things I Hate (Revolve Around Me)|2005|362420657|7675144
+core|Bullet for My Valentine|Scream Aim Fire|2008||5430321
+core|Bullet for My Valentine|Waking the Demon|2008|272199023|5430324
+core|Bullet for My Valentine|Your Betrayal|2010|363206509|5786401
+core|Killswitch Engage|My Curse|2006|214473244|660710
+core|Killswitch Engage|The End of Heartache|2004|214629024|2815339
+core|Killswitch Engage|My Last Serenade|2002|214476982|847236
+core|Killswitch Engage|In Due Time|2013|596457133|65533487
+core|Trivium|Pull Harder on the Strings of Your Martyr|2005||847140
+core|Trivium|In Waves|2011|446308614|13100213
+core|Trivium|The Heart from Your Hate|2017|1272940631|417068392
+core|Lamb of God|Redneck|2006||75172229
+core|Lamb of God|Laid to Rest|2004||2954720791
+core|All That Remains|This Calling|2006|1440928063|1761540237
+core|All That Remains|Two Weeks|2008|1440933193|1758875717
+core|Atreyu|Right Side of the Bed|2004|1440939882|381198041
+core|Atreyu|Ex's and Oh's|2006|1440940833|388977411
+core|Atreyu|Becoming the Bull|2007|1440768147|1762559897
+core|August Burns Red|Composure|2007|1538016125|1125240452
+core|August Burns Red|White Washed|2009|1538017362|1126127102
+core|Parkway Drive|Carrion|2007|1485044109|378299701
+core|Parkway Drive|Idols and Anchors|2007|1485044116|378299731
+core|Parkway Drive|Wild Eyes|2012|1485057043|378364121
+core|Parkway Drive|Vice Grip|2015|1062662604|378393141
+core|The Devil Wears Prada|Dez Moines|2009|313200889|3661857
+core|The Devil Wears Prada|Danger: Wildman|2009|313200895|3661859
+core|The Devil Wears Prada|Hey John, What's Your Name Again?|2007|1675495460|3808616332
+core|Bring Me the Horizon|Can You Feel My Heart|2013|1485070702|65245760
+core|Bring Me the Horizon|Shadow Moses|2013||65245766
+core|Bring Me the Horizon|Sleepwalking|2013|598282731|65245764
+core|Bring Me the Horizon|Throne|2015|1021582761|106746752
+core|Bring Me the Horizon|Happy Song|2015|1022197805|106746750
+core|Bring Me the Horizon|Drown|2014|1485060616|378385141
+core|Bring Me the Horizon|Chelsea Smile|2008||3794395522
+core|Bring Me the Horizon|It Never Ends|2010||3794456892
+core|Bring Me the Horizon|Pray for Plagues|2006||3750658992
+core|Bring Me the Horizon|MANTRA|2018|1450974970|618526912
+core|Bring Me the Horizon|Parasite Eve|2020|1814668288|1122999512
+core|Bring Me the Horizon|Teardrops|2020|1814668293|1122999522
+core|A Day to Remember|The Downfall of Us All|2009|1558595740|1286058172
+core|A Day to Remember|If It Means a Lot to You|2009|1558595763|1286058282
+core|A Day to Remember|I'm Made of Wax, Larry, What Are You Made Of?|2009|1558595745|1286058192
+core|A Day to Remember|Have Faith in Me|2009|1558595751|1286058222
+core|A Day to Remember|Mr. Highway's Thinking About the End|2009|1558595748|1286058212
+core|A Day to Remember|All I Want|2010|1558582135|1286025042
+core|A Day to Remember|All Signs Point to Lauderdale|2010||1286025092
+core|A Day to Remember|2nd Sucks|2010||1286025072
+core|A Day to Remember|Right Back at It Again|2013||812274092
+core|Asking Alexandria|The Final Episode (Let's Change the Channel)|2009||3388259741
+core|Asking Alexandria|Not the American Average|2009||3388259811
+core|Asking Alexandria|A Prophecy|2009||3388259831
+core|Asking Alexandria|To the Stage|2011||3388278801
+core|Asking Alexandria|The Death of Me|2013||3412821071
+core|Asking Alexandria|Alone in a Room|2017||3389613481
+core|Of Mice & Men|Second & Sebring|2010|1675498240|3786031172
+core|Of Mice & Men|O.G. Loko|2011||3802713212
+core|Of Mice & Men|The Depths|2012|1675505792|3802713202
+core|Of Mice & Men|You're Not Alone|2014|1675492039|3783087472
+core|Of Mice & Men|Would You Still Be There|2014|1675491853|3783087412
+core|Attack Attack!|Stick Stickly|2008||3783406482
+core|Miss May I|Hey Mister|2012|1675494479|3756679172
+core|Architects|Gravedigger|2014||378378401
+core|Architects|Doomsday|2017|1485076238|576270792
+core|Architects|Animals|2020||1090538082
+core|Motionless in White|Voices|2017|1209133199|356132221
+core|Motionless in White|Eternally Yours|2017|1209133303|356132261
+core|Motionless in White|Another Life|2019|1458937565|690236062
+core|Motionless in White|Masterpiece|2022|1613626163|1749777857
+core|Ice Nine Kills|The American Nightmare|2018||561881402
+core|Ice Nine Kills|Hip to Be Scared|2021|1765641593|1522724092
+core|I Prevail|Come and Get It|2016||134524050
+core|I Prevail|Hurricane|2019||653759772
+core|I Prevail|Breaking Down|2019||653759742
+core|I Prevail|Bow Down|2019||653759702
+core|Wage War|Stitch|2017|1440941138|389066071
+core|Wage War|Low|2019|1470142482|739407242
+core|Beartooth|In Between|2014|872815926|78189377
+core|Beartooth|The Lines|2014|872815923|78189374
+core|Beartooth|Hated|2016|1102861434|122722046
+core|Beartooth|Disease|2018|1407027197|764514752
+core|Crown the Empire|The Fallout|2012||3783852842
+core|Crown the Empire|Memories of a Broken Heart|2012|1675492633|3783852852
+core|We Came as Romans|To Plant a Seed|2009|490843578|85320708
+core|We Came as Romans|Hope|2013|663114142|82696648
+core|We Came as Romans|Darkbloom|2021|1610537000|1659255052
+core|Memphis May Fire|Vices|2012|1584252548|3725703802
+core|Memphis May Fire|No Ordinary Love|2014|1584252525|3783405602
+core|blessthefall|Hollow Bodies|2013|1440905831|134169958
+core|blessthefall|You Wear a Crown but You're No King|2013|1440905409|134169956
+core|The Amity Affliction|Pittsburgh|2014||103117394
+core|The Amity Affliction|Open Letter|2012||56851801
+core|Suicide Silence|You Only Live Once|2011||108673654
+core|Lorna Shore|To the Hellfire|2021||1378715952
+core|Spiritbox|Holy Roller|2020|1584622651|3750747702
+core|Spiritbox|Circle with Me|2021|1584622655|3750747742
+core|Bad Omens|Just Pretend|2022|1817382450|3390202191
+core|Bad Omens|THE DEATH OF PEACE OF MIND|2021||3390202151
+core|Bad Omens|Dethrone|2019||3391470581
+core|Sleep Token|The Summoning|2023|1669568232|2134778427
+core|Sleep Token|Take Me Back to Eden|2023|1669570010|2134778517
+core|Sleep Token|Alkaline|2021|1659203841|2064585997
+core|Sleep Token|Caramel|2025|1800533447|3330723971
+core|Jinjer|Pisces|2016|1183567528|137811203
+core|BABYMETAL|Gimme Chocolate!!|2014|1830273490|3465954141
+core|In This Moment|Blood|2012|1045524707|143848538
+core|Halestorm|I Miss the Misery|2012|513677117|17546558
+core|Halestorm|Love Bites (So Do I)|2012|513677115|17546556
+core|Five Finger Death Punch|The Bleeding|2007|1853950334|3663920392
+core|Gojira|Silvera|2016|1104432802|126338363
+core|Gojira|Stranded|2016|1104432807|126338367
+core|Polaris|The Remedy|2017||651408492
+core|Emmure|Solar Flare Homicide|2011||1286075532
+core|Electric Callboy|We Got the Moves|2021||1714359387
+core|Loathe|Two-Way Mirror|2020|1487438771|802762152
+core|Norma Jean|Memphis Will Be Laid to Waste|2002|723520741|3321137
+core|Fit for a King|When Everything Means Nothing|2018|1688261806|2287303667
+core|Periphery|Marigold|2016|1639115794|1861399847
+core|ERRA|Snowblood|2020||2934943011
+hc|Hatebreed|I Will Be Heard|2002|1440787474|2952094
+hc|Hatebreed|Perseverance|2002|1440787469|2952092
+hc|Hatebreed|Live for This|2003||1033148962
+hc|Hatebreed|Destroy Everything|2006|214975184|660685
+hc|Knocked Loose|Counting Worms|2016|1798815167|3272621131
+hc|Knocked Loose|Mistakes Like Fractures|2019|1798815716|3272678821
+hc|Knocked Loose|Deep in the Willow|2023||2318954575
+hc|Knocked Loose|Blinding Faith|2024|1732119917|2787874852
+hc|Knocked Loose|Suffocate|2024||2787874792
+hc|Turnstile|HOLIDAY|2021|1576430737|1461867072
+hc|Turnstile|BLACKOUT|2021|1576430194|1461867042
+hc|Turnstile|MYSTERY|2021|1576430193|1461867032
+hc|Turnstile|Generator|2018|1332022642|462255812
+hc|Turnstile|NEVER ENOUGH|2025|1805820909|4238186682
+hc|Turnstile|BIRDS|2025|1805821732|3402267141
+hc|Terror|Always the Hard Way|2006||1937316507
+hc|Terror|Keep Your Mouth Shut|2004||1227446
+hc|Comeback Kid|Wake the Dead|2005|1558581762|1286060292
+hc|Every Time I Die|We'rewolf|2007|262492158|800983
+hc|Every Time I Die|The New Black|2005|283334043|902833
+hc|Every Time I Die|Decayin' with the Boys|2014|1485060333|378385951
+hc|Refused|New Noise|1998|1485027943|378236081
+hc|Converge|Concubine|2001|493658145|16002362
+hc|Madball|Set It Off|1994||720142
+hc|Sick of It All|Step Down|1994||1857541137
+hc|Sick of It All|Scratch the Surface|1994|1350858585|1857541157
+hc|Agnostic Front|Gotta Go|1998|1485037662|378262821
+hc|H2O|What Happened?|2008|714850551|17532604
+hc|Biohazard|Punishment|1992|214474557|3583877
+hc|Earth Crisis|Firestorm|1993|6802455340|1286068302
+hc|Have Heart|Watch Me Rise|2006|714520289|544283212
+hc|The Ghost Inside|Engine 45|2012|1485004784|378173491
+hc|The Ghost Inside|Avalanche|2014|1485061032|378382851
+hc|Stick to Your Guns|Nobody|2015|1817192787|3410528061
+hc|Stick to Your Guns|Against Them All|2012|1820905156|3416608311
+hc|Gallows|In the Belly of a Shark|2006||378168161
+hc|Cancer Bats|Hail Destroyer|2008|1262643449|64935027
+hc|letlive.|Banshee (Ghost Fame)|2013|1062663271|378375431
+hc|Code Orange|Bleeding in the Blur|2017||139439779
+hc|Title Fight|27|2011|1880800183|3872280781
+hc|Poison the Well|Nerdy|1999|1802693970|3282832271
+hc|Glassjaw|Ape Dos Mil|2002|1242246455|4091616
+hc|Drain|California Cursed|2020||904720642
+hc|Scowl|Psychic Dance Routine|2023|1883780491|3890670111
+hc|SPEED|THE FIRST TEST|2024||3890992421
+hc|Kublai Khan TX|Antpile|2017||3725527672
+hc|Malevolence|Malicious Intent|2022||1654909282
+hc|Militarie Gun|Do It Faster|2023|1679641401|2330298775
